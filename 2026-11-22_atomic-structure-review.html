@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<!--
+╔══════════════════════════════════════════════════════════════════╗
+║  HOW TO EDIT THIS LESSON                                         ║
+║                                                                  ║
+║  ✏️  Key words (English + Dari): search for   EDIT HERE           ║
+║      That is the only part you need to change for the word list. ║
+║                                                                  ║
+║  Each slide starts with a comment like   SLIDE 3 — ...           ║
+║  Photos sit in the same folder as this file.          ║
+║  After saving, refresh the browser to see your changes.          ║
+╚══════════════════════════════════════════════════════════════════╝
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atomic Structure Review</title>
+<style>
+/* Fonts load when online; offline the fallback fonts are used automatically */
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:#f5f0e8; --surface:#fdfaf4; --card:#ffffff; --ink:#1a1408; --muted:#6b6355; --border:#ddd5c4;
+  --accent:#c85a1e; --accent2:#2a6b8a; --accent3:#c85a1e; --accent4:#6b6355; --gold:#c85a1e;
+  /* COLOUR RULES: orange = highlights & labels · teal = buttons & electrons · green/red = right/wrong only */
+  --ribbon:#1a1408; --ribbon-text:#f5f0e8;
+  --serif:'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --sans:'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --mono:'DM Mono', ui-monospace, Menlo, Consolas, monospace;
+}
+html { scroll-behavior:smooth; }
+body { font-family:var(--sans); background:var(--bg); color:var(--ink); min-height:100vh; overflow-x:hidden; }
+
+#progress-bar { position:fixed; top:0; left:0; right:0; height:3px; background:var(--border); z-index:200; }
+#progress-fill { height:3px; background:var(--accent); transition:width .4s ease; width:0%; }
+
+.slide-page { display:none; }
+.slide-page.active { display:flex; flex-direction:column; min-height:100vh; align-items:center; background:var(--bg); }
+.slide-inner { width:100%; max-width:680px; display:flex; flex-direction:column; min-height:100vh; position:relative; box-shadow:0 0 40px rgba(0,0,0,.08); }
+
+.slide-header { background:var(--ink); color:var(--ribbon-text); padding:12px 20px; display:flex; justify-content:space-between; align-items:center; font-family:var(--mono); font-size:11px; letter-spacing:.12em; text-transform:uppercase; flex-shrink:0; gap:10px; }
+.slide-header .slide-tag { color:var(--gold); }
+.slide-body { flex:1; overflow-y:auto; padding:28px 20px 20px; -webkit-overflow-scrolling:touch; }
+
+h1 { font-family:var(--serif); font-size:clamp(28px,6vw,46px); line-height:1.1; margin-bottom:6px; font-weight:400; }
+h2 { font-family:var(--serif); font-size:clamp(24px,5.5vw,34px); line-height:1.15; margin-bottom:14px; font-weight:400; }
+h3 { font-weight:700; font-size:15px; text-transform:uppercase; letter-spacing:.08em; margin-bottom:10px; color:var(--muted); }
+p { font-size:18px; line-height:1.75; color:#2c2415; margin-bottom:14px; }
+.subtitle { font-size:16px; color:var(--muted); font-style:italic; margin-bottom:24px; }
+.rule { width:48px; height:3px; background:var(--accent); border-radius:2px; margin:14px 0 20px; }
+sup, sub { font-size:.7em; }
+
+.card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px; margin-bottom:12px; position:relative; overflow:hidden; box-shadow:0 2px 8px rgba(0,0,0,.04); }
+.card-accent-left { border-left:4px solid var(--accent); border-radius:0 14px 14px 0; }
+.card-accent-left.blue { border-left-color:var(--accent); }
+.card-accent-left.green { border-left-color:var(--accent3); }
+.card-accent-left.purple { border-left-color:var(--accent); }
+.card-accent-left.gold { border-left-color:var(--gold); }
+.card h4 { font-family:var(--mono); font-size:12px; text-transform:uppercase; letter-spacing:.1em; color:var(--muted); margin-bottom:8px; font-weight:500; }
+.card p { font-size:17px; margin-bottom:0; }
+
+.hl, .hl2 { color:var(--accent); font-weight:700; }
+.hl3 { color:var(--accent3); font-weight:700; } .hl4 { color:var(--accent4); font-weight:700; } .hlg { color:var(--gold); font-weight:700; }
+
+.callout { border-radius:12px; padding:16px 18px; margin:14px 0; font-size:17px; line-height:1.7; }
+.callout.orange, .callout.blue, .callout.green, .callout.purple { background:var(--card); border:1px solid var(--border); border-left:4px solid var(--accent); border-radius:0 12px 12px 0; }
+.callout.grey { background:#efece6; border:1px solid #cfc7b6; }
+.callout.dark { background:var(--ink); color:var(--ribbon-text); border:none; }
+.callout .callout-label { font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.12em; font-weight:500; margin-bottom:6px; opacity:.75; }
+.callout.dark .callout-label { color:var(--gold); opacity:1; }
+
+.shell-table { width:100%; border-collapse:collapse; margin:14px 0; border-radius:10px; overflow:hidden; font-size:16px; }
+.shell-table thead tr { background:var(--ink); color:var(--ribbon-text); }
+.shell-table th { padding:11px 12px; font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.08em; text-align:left; font-weight:500; }
+.shell-table td { padding:11px 12px; border-bottom:1px solid var(--border); vertical-align:middle; }
+.shell-table tbody tr:last-child td { border-bottom:none; }
+.shell-table tbody tr:nth-child(odd) { background:var(--surface); }
+.shell-table tbody tr:nth-child(even) { background:var(--card); }
+.shell-table.accent thead tr { background:var(--accent2); }
+
+.steps { list-style:none; padding:0; margin:14px 0; }
+.steps li { display:flex; gap:14px; align-items:flex-start; margin-bottom:14px; }
+.step-num { background:var(--ink); color:var(--ribbon-text); font-family:var(--serif); font-size:16px; width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:2px; }
+.step-text { font-size:17px; line-height:1.7; }
+
+.two-col { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:14px 0; }
+.two-col .card { margin-bottom:0; }
+@media (max-width:460px) { .two-col { grid-template-columns:1fr; } }
+
+.figure { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px; margin:14px 0; text-align:center; }
+.figure img { width:100%; max-width:360px; border-radius:10px; display:block; margin:0 auto; }
+.figure .credit { font-family:var(--mono); font-size:10px; color:var(--muted); margin-top:8px; letter-spacing:.03em; }
+.figure .caption { font-size:15px; color:var(--muted); margin-top:8px; font-style:italic; }
+.img-missing { background:var(--surface); border:2px dashed var(--border); border-radius:12px; padding:24px 14px; color:var(--muted); font-family:var(--mono); font-size:12px; }
+
+/* ── Talk-it-through questions (bottom of each slide) ── */
+.talk { margin-top:26px; border-top:2px dashed var(--border); padding-top:18px; }
+.talk-label { font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.14em; color:var(--accent); margin-bottom:12px; }
+.practice-q { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px; margin:12px 0; }
+.practice-q .q-tag { font-family:var(--mono); font-size:10px; text-transform:uppercase; letter-spacing:.14em; color:var(--muted); margin-bottom:8px; }
+.practice-q .q-text { font-size:17px; line-height:1.7; font-weight:500; margin-bottom:14px; }
+.answer-toggle { background:transparent; border:1.5px solid var(--ink); color:var(--ink); border-radius:8px; padding:10px 18px; font-family:var(--sans); font-size:15px; font-weight:600; cursor:pointer; width:100%; }
+.answer-toggle:hover { background:var(--ink); color:var(--ribbon-text); }
+.answer-box { display:none; margin-top:12px; background:var(--surface); border-radius:10px; padding:14px 16px; font-size:16px; line-height:1.7; border-left:3px solid var(--accent3); }
+.answer-box.open { display:block; }
+
+/* ── Reveal one at a time ── */
+.reveal-seq .rv { display:none; animation:fadeUp .3s ease both; }
+.reveal-seq .rv.shown { display:block; }
+@keyframes fadeUp { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+.reveal-btn { background:var(--accent2); color:#fff; border:none; border-radius:10px; padding:13px 18px; font-family:var(--sans); font-size:16px; font-weight:700; cursor:pointer; width:100%; margin:6px 0 14px; }
+.reveal-btn:disabled { opacity:.35; cursor:default; }
+
+/* ── Timeline ── */
+.timeline { position:relative; padding-left:22px; margin:8px 0; }
+.timeline::before { content:''; position:absolute; left:7px; top:6px; bottom:6px; width:2px; background:var(--border); }
+.tl-item { position:relative; margin-bottom:14px; }
+.tl-item::before { content:''; position:absolute; left:-21px; top:22px; width:14px; height:14px; border-radius:50%; background:var(--gold); border:3px solid var(--bg); }
+.tl-year { font-family:var(--mono); font-size:13px; font-weight:500; color:var(--accent); letter-spacing:.06em; }
+.tl-row { display:flex; gap:14px; align-items:center; }
+.tl-row svg { flex-shrink:0; width:96px; height:96px; }
+.tl-row .tl-text { flex:1; }
+.tl-row .tl-text p { font-size:16px; line-height:1.6; }
+.tl-name { font-family:var(--serif); font-size:21px; line-height:1.2; margin:2px 0 4px; }
+.model-tag { display:inline-block; background:var(--ink); color:var(--gold); font-family:var(--mono); font-size:10px; letter-spacing:.1em; text-transform:uppercase; padding:3px 8px; border-radius:6px; margin-bottom:6px; }
+
+/* ── Vocab cards (tap to expand) ── */
+.vocab-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:14px 0; }
+@media (max-width:460px) { .vocab-grid { grid-template-columns:1fr; } }
+.vocab-card { background:var(--card); border:1px solid var(--border); border-top:4px solid var(--accent); border-radius:12px; padding:16px; cursor:pointer; user-select:none; }
+.vocab-word { font-family:var(--serif); font-size:24px; line-height:1.1; }
+.vocab-say { font-family:var(--mono); font-size:13px; color:var(--muted); margin-top:4px; }
+.vocab-hint { font-size:12px; color:var(--muted); margin-top:8px; font-style:italic; }
+.vocab-more { display:none; margin-top:10px; font-size:16px; line-height:1.6; }
+.vocab-card.open .vocab-more { display:block; }
+.vocab-card.open .vocab-hint { display:none; }
+.word-parts { display:block; margin-top:8px; font-size:14px; color:var(--accent4); }
+
+
+/* ── Dari on vocab cards ── */
+.dari-front { margin-top:10px; padding-top:8px; border-top:1px dashed var(--border); display:flex; justify-content:space-between; align-items:baseline; gap:8px; flex-wrap:wrap; }
+.dari-word { font-size:22px; color:var(--ink); font-family:Tahoma, 'Geeza Pro', 'Noto Naskh Arabic', Arial, sans-serif; }
+.dari-say { font-family:var(--mono); font-size:12px; color:var(--muted); }
+.dari-meaning { display:block; margin-top:10px; font-size:17px; line-height:1.9; text-align:right; color:var(--ink); font-family:Tahoma, 'Geeza Pro', 'Noto Naskh Arabic', Arial, sans-serif; }
+.blank { color:var(--border); letter-spacing:.1em; }
+
+/* ── True / False cards ── */
+.tf-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px; margin:12px 0; }
+.tf-statement { font-size:17px; font-weight:500; line-height:1.6; margin-bottom:12px; }
+.tf-btns { display:flex; gap:10px; }
+.tf-btns button { flex:1; padding:12px; border-radius:10px; border:1.5px solid var(--border); background:var(--surface); font-family:var(--sans); font-size:16px; font-weight:700; cursor:pointer; }
+.tf-btns button.right { background:#2e7d32; color:#fff; border-color:#2e7d32; }
+.tf-btns button.wrong { background:#c62828; color:#fff; border-color:#c62828; }
+.tf-explain { display:none; margin-top:12px; font-size:16px; line-height:1.6; background:var(--surface); border-left:3px solid var(--accent3); padding:10px 14px; border-radius:8px; }
+.tf-card.done .tf-explain { display:block; }
+
+/* ── Equation table ── */
+.eq { width:100%; border-collapse:collapse; margin:10px 0; font-size:16px; }
+.eq th, .eq td { padding:9px 8px; text-align:center; border-bottom:1px solid #cfc7b6; }
+.eq th { font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:500; }
+.eq td:first-child { text-align:left; font-weight:700; font-size:14px; }
+.eq .big { font-family:var(--serif); font-size:22px; }
+.eq tr:last-child td { border-bottom:none; }
+.tick { color:#2e7d32; font-weight:700; }
+
+/* ── Nuclide symbol ── */
+.nuclide { display:inline-flex; align-items:center; font-family:var(--serif); font-size:40px; line-height:1; }
+.nuclide .nums { display:inline-flex; flex-direction:column; align-items:flex-end; font-size:18px; font-family:var(--mono); margin-right:3px; line-height:1.15; }
+
+/* ── Periodic tile ── */
+.pt-tile { display:inline-block; width:120px; border:2px solid var(--ink); border-radius:10px; background:var(--card); text-align:center; padding:8px 6px; }
+.pt-tile .z { font-family:var(--mono); font-size:15px; text-align:left; padding-left:4px; }
+.pt-tile .sym { font-family:var(--serif); font-size:40px; line-height:1; }
+.pt-tile .nm { font-size:13px; }
+.pt-tile .m { font-family:var(--mono); font-size:14px; }
+.tile-row { display:flex; gap:16px; align-items:center; flex-wrap:wrap; margin:12px 0; }
+.tile-labels { font-size:15px; line-height:1.9; }
+
+/* ── Glossary ribbon ── */
+.glossary-ribbon { background:var(--ribbon); color:var(--ribbon-text); flex-shrink:0; }
+.glossary-toggle { width:100%; background:none; border:none; color:var(--ribbon-text); padding:12px 20px; display:flex; justify-content:space-between; align-items:center; cursor:pointer; font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.12em; }
+.glossary-toggle .g-arrow { transition:transform .2s; font-size:10px; }
+.glossary-toggle.open .g-arrow { transform:rotate(180deg); }
+.glossary-panel { display:none; padding:0 20px 16px; max-height:280px; overflow-y:auto; }
+.glossary-panel.open { display:block; }
+.glossary-item { padding:10px 0; border-bottom:1px solid rgba(255,255,255,.08); display:flex; gap:12px; align-items:flex-start; }
+.glossary-item:last-child { border-bottom:none; }
+.g-word { font-family:var(--serif); font-size:16px; color:var(--gold); min-width:110px; flex-shrink:0; }
+.g-phonetic { font-family:var(--mono); font-size:11px; color:rgba(255,255,255,.5); display:block; margin-top:1px; }
+.g-def { font-size:14px; line-height:1.6; color:rgba(255,255,255,.8); }
+
+/* ── Nav bar ── */
+.nav-bar { background:var(--surface); border-top:1px solid var(--border); padding:12px 16px; display:flex; justify-content:space-between; align-items:center; flex-shrink:0; gap:8px; }
+.nav-btn { background:var(--ink); color:var(--ribbon-text); border:none; border-radius:8px; padding:10px 18px; font-family:var(--sans); font-size:14px; font-weight:600; cursor:pointer; }
+.nav-btn:disabled { opacity:.25; cursor:not-allowed; }
+.nav-controls { display:flex; align-items:center; gap:10px; }
+.jump-controls { display:flex; align-items:center; gap:6px; }
+.jump-select { width:58px; padding:8px; border:1.5px solid var(--border); border-radius:8px; background:var(--surface); color:var(--ink); font-family:var(--sans); font-size:13px; }
+.jump-btn { background:var(--accent2); color:#fff; border:none; border-radius:8px; padding:9px 12px; cursor:pointer; font-family:var(--sans); font-size:13px; font-weight:700; }
+.nav-indicator { font-family:var(--mono); font-size:12px; color:var(--muted); text-align:center; }
+.nav-indicator .nav-title { display:block; font-size:10px; text-transform:uppercase; letter-spacing:.1em; margin-top:2px; opacity:.6; }
+@media (max-width:420px) { .jump-controls { display:none; } }
+
+/* ── Section hero ── */
+.section-hero { min-height:34vh; display:flex; flex-direction:column; justify-content:flex-end; padding:40px 20px 28px; background:var(--ink); color:var(--ribbon-text); position:relative; overflow:hidden; }
+.section-hero::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 80% 20%, rgba(184,134,11,.18) 0%, transparent 60%), radial-gradient(ellipse at 20% 80%, rgba(200,90,30,.12) 0%, transparent 50%); pointer-events:none; }
+.section-hero .big-letter { position:absolute; top:-20px; right:-10px; font-family:var(--serif); font-size:min(48vw,280px); color:rgba(255,255,255,.04); line-height:1; pointer-events:none; user-select:none; }
+.section-hero h1 { color:var(--ribbon-text); font-size:clamp(30px,7.5vw,48px); }
+.section-hero .subtitle { color:rgba(255,255,255,.6); margin-bottom:0; }
+.section-hero .section-num { font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.18em; color:var(--gold); margin-bottom:14px; }
+</style>
+</head>
+<body>
+
+<div id="progress-bar"><div id="progress-fill"></div></div>
+
+<!-- ════════════════════════════════════════════
+     SLIDE 0 — Title
+════════════════════════════════════════════ -->
+<div class="slide-page active" id="slide-0" data-title="Tap Next to begin">
+  <div class="slide-inner">
+  <div class="slide-body" style="padding:0; display:flex; flex-direction:column;">
+    <div style="background:var(--ink); flex:1; display:flex; flex-direction:column; justify-content:center; padding:56px 28px 44px; position:relative; overflow:hidden; min-height:46vh;">
+      <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 90% 10%, rgba(184,134,11,.22) 0%, transparent 55%), radial-gradient(ellipse at 10% 90%, rgba(200,90,30,.14) 0%, transparent 50%);pointer-events:none;"></div>
+      <div style="font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;">⚗️ SNC2D Chemistry · Review</div>
+      <h1 style="color:var(--ribbon-text);font-size:clamp(36px,9vw,60px);line-height:1.05;margin-bottom:14px;">What's Inside<br>an Atom? 🔬</h1>
+      <p style="color:rgba(255,255,255,.55);font-size:17px;font-style:italic;margin-bottom:0;">Atomic structure review · textbook Chapter 18</p>
+    </div>
+    <div style="background:var(--surface);padding:26px 24px 20px;border-top:3px solid var(--gold);">
+      <div style="font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin-bottom:16px;">🎯 Today we will</div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div class="card" style="display:flex;gap:14px;align-items:center;margin:0;padding:14px 16px;"><span style="font-size:26px;">🕰️</span><div><div style="font-weight:700;font-size:17px;">See how the model of the atom changed</div><div style="font-size:14px;color:var(--muted);">From an idea 2,400 years ago to today</div></div></div>
+        <div class="card" style="display:flex;gap:14px;align-items:center;margin:0;padding:14px 16px;"><span style="font-size:26px;">✨</span><div><div style="font-weight:700;font-size:17px;">Learn about the experiment that showed atoms are mostly empty space</div><div style="font-size:14px;color:var(--muted);">Rutherford's gold foil experiment</div></div></div>
+        <div class="card" style="display:flex;gap:14px;align-items:center;margin:0;padding:14px 16px;"><span style="font-size:26px;">🔢</span><div><div style="font-weight:700;font-size:17px;">Count protons, neutrons and electrons</div><div style="font-size:14px;color:var(--muted);">Atomic number, mass number and isotopes</div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="nav-bar"></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     SLIDE 1 — Key Words
+════════════════════════════════════════════ -->
+<div class="slide-page" id="slide-1" data-title="Key Words">
+  <div class="slide-inner">
+  <div class="slide-header"><span class="slide-tag">Warm-up</span><span>Key Words</span><span class="slide-count"></span></div>
+  <div class="slide-body">
+    <h2>📖 Key Words</h2>
+    <div class="rule"></div>
+    <p>Tap each card to see what the word means in English and Dari.</p>
+
+    <!-- Cards are built from the KEY WORDS LIST below. Do not edit this empty box. -->
+    <div class="vocab-grid" id="vocab-grid"></div>
+
+<!--
+████████████████████████████████████████████████████████████████████
+██                                                                ██
+██   ✏️  EDIT HERE: KEY WORDS LIST  (English + Dari)                ██
+██                                                                ██
+████████████████████████████████████████████████████████████████████
+
+  HOW TO EDIT
+  • Each word is one block between { and }, followed by a comma.
+  • Only change the text BETWEEN the quote marks "like this".
+  • Keep the quote marks " " and the comma , at the end of each line.
+  • Leave a blank "" if we don't know it yet. The card will show ______
+  • To ADD a word: copy the TEMPLATE block at the bottom, paste it
+    above the line that says  ▲ END OF LIST ▲ , and fill it in.
+  • Save the file, then refresh the browser to see the change.
+
+  WHAT EACH LINE MEANS
+    word         →  the English word
+    say          →  how to say the English word
+    meaning      →  English meaning
+    parts        →  word parts (prefix / suffix), or "" if none
+    dari         →  the Dari word
+    dariSay      →  how to say the Dari word, in English letters
+    dariMeaning  →  Dari meaning
+-->
+<script>
+const KEY_WORDS = [
+
+  /* ───────── WORD 1 ───────── */
+  {
+    word:        "atom",
+    say:         "AT-um",
+    meaning:     "The smallest particle of an element that is still that element.",
+    parts:       "Greek a- (not) + tomos (cut) = \"can't be cut\"",
+    dari:        "اتوم",
+    dariSay:     "a-TOM",
+    dariMeaning: "اتوم کوچکترین ذره ماده است."
+  },
+
+  /* ───────── WORD 2 ───────── */
+  {
+    word:        "atomic model",
+    say:         "uh-TOM-ik MOD-ul",
+    meaning:     "A picture or idea of what an atom looks like. It changed as scientists found new evidence (Dalton → Thomson → Rutherford → Bohr).",
+    parts:       "",
+    dari:        "مدل اتمی",
+    dariSay:     "mo-DEL-e a-to-MEE",
+    dariMeaning: "نمایش علمی ساختار و اجزای یک اتم."
+  },
+
+  /* ───────── WORD 3 ───────── */
+  {
+    word:        "theory",
+    say:         "THEER-ee",
+    meaning:     "An explanation supported by lots of evidence.",
+    parts:       "",
+    dari:        "نظریه",          // ← TO DO in class
+    dariSay:     "nAZ-ri-YEA",          // ← TO DO in class
+    dariMeaning: "توضیحی که توسط شواهد زیادی پشتیبانی می‌شود."           // ← TO DO in class
+  },
+
+  /* ───────── WORD 4 ───────── */
+  {
+    word:        "subatomic particle",
+    say:         "sub-uh-TOM-ik PAR-tih-kul",
+    meaning:     "A particle smaller than an atom: proton, neutron or electron.",
+    parts:       "sub- = below, smaller",
+    dari:        "ذرات اتمی",
+    dariSay:     "zar-RAAT-e a-to-MEE",
+    dariMeaning: "ذرات اتمی مثل پروتون‌ها نیوترون و الکترون‌ها"
+  },
+
+  /* ───────── WORD 5 ───────── */
+  {
+    word:        "nucleus",
+    say:         "NOO-klee-us",
+    meaning:     "The tiny, heavy centre of an atom. It holds the protons and neutrons. If an atom were a cricket ground 🏏, the nucleus would be a pea in the middle!",
+    parts:       "Plural: nuclei (NOO-klee-eye)",
+    dari:        "هسته",
+    dariSay:     "has-TA",
+    dariMeaning: "هسته قسمت مرکزی اتوم است، پروتون‌ها و نیوترون ها در داخل آن موقعیت دارند."
+  },
+
+  /* ───────── WORD 6 ───────── */
+  {
+    word:        "proton",
+    say:         "PRO-ton",
+    meaning:     "Particle in the nucleus with a POSITIVE (+) charge. Mass = 1 amu.",
+    parts:       "",
+    dari:        "پروتون",
+    dariSay:     "pro-TON",
+    dariMeaning: "ذرات که در هسته اتوم قرار داشته و دارای چارچ مثبت می باشد."
+  },
+
+  /* ───────── WORD 7 ───────── */
+  {
+    word:        "neutron",
+    say:         "NOO-tron",
+    meaning:     "Particle in the nucleus with NO charge (neutral). Mass = 1 amu.",
+    parts:       "",
+    dari:        "نیوترون",
+    dariSay:     "nyoo-TRON",
+    dariMeaning: "ذرات که در هسته اتوم قرار دارد و داری هیچ چارچی نمی باشد."
+  },
+
+  /* ───────── WORD 8 ───────── */
+  {
+    word:        "electron",
+    say:         "ih-LEK-tron",
+    meaning:     "Very light particle with a NEGATIVE (−) charge. It moves around the nucleus in shells. About 1,840 times lighter than a proton.",
+    parts:       "",
+    dari:        "الکترون",
+    dariSay:     "e-lek-TRON",
+    dariMeaning: "د آرت خیلی کوچک هستند که در مدار های هسته قرار دارند و داری چارچ منفی می باشند."
+  },
+
+  /* ───────── WORD 9 ───────── */
+  {
+    word:        "isotope",
+    say:         "EYE-so-tope",
+    meaning:     "Atoms of the same element with different numbers of neutrons.",
+    parts:       "iso- = same + topos = place",
+    dari:        "ایزوتوپ",
+    dariSay:     "EYE-so-tope",
+    dariMeaning: "ایزوتوپ‌ها اتم‌های یک عنصر هستند که تعداد پروتون‌های یکسان، اما تعداد نوترون‌های متفاوت دارند"
+  },
+
+  /* ▲ END OF LIST ▲  (paste new words ABOVE this line) */
+
+];
+
+/* ── TEMPLATE: copy everything from { to }, including the comma ──
+  {
+    word:        "",
+    say:         "",
+    meaning:     "",
+    parts:       "",
+    dari:        "",
+    dariSay:     "",
+    dariMeaning: ""
+  },
+*/
+
+/*
+████████████████████████████████████████████████████████████████████
+██   🛑 END OF EDIT AREA: no need to change anything below here    ██
+████████████████████████████████████████████████████████████████████
+*/
+</script>
+
+    <div class="talk">
+      <div class="talk-label">💬 Talk it through</div>
+      <div class="practice-q">
+        <div class="q-tag">Question 1</div>
+        <div class="q-text">"Sub-" means smaller or below. What does <em>submarine</em> mean?</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer-box">Under the sea (<strong>sub-</strong> = under, <strong>marine</strong> = sea).</div>
+      </div>
+    </div>
+  </div>
+  <div class="nav-bar"></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     SLIDE 2 — Timeline of atomic models
+════════════════════════════════════════════ -->
+<div class="slide-page" id="slide-2" data-title="Models Timeline">
+  <div class="slide-inner">
+  <div class="slide-header"><span class="slide-tag">Part 1</span><span>Models of the Atom</span><span class="slide-count"></span></div>
+  <div class="slide-body" style="padding:0;">
+    <div class="section-hero">
+      <div class="big-letter">⚛</div>
+      <div class="section-num">🕰️ Part 1 — Changing models</div>
+      <h1>How the Model of the Atom Changed</h1>
+      <p class="subtitle">Each new piece of evidence gave scientists a better model.</p>
+    </div>
+    <div style="padding:24px 20px 20px;">
+
+      <div class="practice-q">
+        <div class="q-tag">🤔 Think first</div>
+        <div class="q-text">If you can't see something, how can you study it?</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer-box">You collect <strong>evidence</strong> from experiments and build a <strong>model</strong> that explains it. When new evidence appears, you update the model. That is exactly what happened with the atom.</div>
+      </div>
+
+      
+      <div class="timeline">
+
+        <div class="tl-item">
+          <div class="tl-year">~400 BCE</div>
+          <div class="tl-row">
+            <svg viewBox="0 0 100 100" aria-label="thought bubble"><circle cx="50" cy="46" r="34" fill="#fdfaf4" stroke="#ddd5c4" stroke-width="2"/><circle cx="26" cy="86" r="6" fill="#fdfaf4" stroke="#ddd5c4" stroke-width="2"/><circle cx="16" cy="96" r="3" fill="#fdfaf4" stroke="#ddd5c4" stroke-width="2"/><text x="50" y="58" text-anchor="middle" font-size="32">💭</text></svg>
+            <div class="tl-text"><div class="tl-name">Democritus</div><span class="model-tag">An idea only</span>
+              <p>Everything is made of tiny pieces that can't be cut. He called them <strong>atomos</strong>. No experiments, no evidence.</p></div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-year">1808</div>
+          <div class="tl-row">
+            <svg viewBox="0 0 100 100" aria-label="solid sphere model"><defs><radialGradient id="gDal" cx="35%" cy="35%" r="65%"><stop offset="0%" stop-color="#c9c2b4"/><stop offset="100%" stop-color="#5e574a"/></radialGradient></defs><circle cx="50" cy="50" r="36" fill="url(#gDal)"/></svg>
+            <div class="tl-text"><div class="tl-name">John Dalton</div><span class="model-tag">Solid sphere model</span>
+              <p>Atoms are tiny <strong>solid balls</strong> that can't be split. Each element has its own kind of atom.</p></div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-year">1897</div>
+          <div class="tl-row">
+            <svg viewBox="0 0 100 100" aria-label="plum pudding model"><circle cx="50" cy="50" r="38" fill="#f6c9a6" stroke="#c85a1e" stroke-width="2"/><text x="50" y="22" text-anchor="middle" font-size="9" fill="#c85a1e" font-weight="700">+ + + +</text><text x="50" y="84" text-anchor="middle" font-size="9" fill="#c85a1e" font-weight="700">+ + + +</text>
+              <g fill="#2a6b8a"><circle cx="34" cy="36" r="5"/><circle cx="62" cy="32" r="5"/><circle cx="48" cy="52" r="5"/><circle cx="30" cy="62" r="5"/><circle cx="68" cy="58" r="5"/><circle cx="55" cy="72" r="5"/></g>
+              <g fill="#fff" font-size="8" font-weight="700" text-anchor="middle"><text x="34" y="39">−</text><text x="62" y="35">−</text><text x="48" y="55">−</text><text x="30" y="65">−</text><text x="68" y="61">−</text><text x="55" y="75">−</text></g></svg>
+            <div class="tl-text"><div class="tl-name">J.J. Thomson</div><span class="model-tag">Plum pudding model</span>
+              <p>Discovered the <strong>electron (−)</strong>. Electrons are scattered through a ball of <strong>positive charge</strong> that is spread out evenly. <strong>There is no nucleus.</strong></p></div>
+          </div>
+          <div class="figure" style="margin-top:10px;">
+            <img src="images/plum pudding.png" alt="A plum pudding: a round, dark English dessert with dried fruit inside" onerror="this.outerHTML='<div class=&quot;img-missing&quot;>🍮 Plum pudding photo goes here<br>plum pudding.png</div>'">
+            <div class="caption">🍮 A plum pudding: an English dessert with pieces of dried fruit spread all through it.</div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-year">1911</div>
+          <div class="tl-row">
+            <svg viewBox="0 0 100 100" aria-label="nuclear model"><circle cx="50" cy="50" r="40" fill="#fdfaf4" stroke="#ddd5c4" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="50" cy="50" r="5" fill="#c85a1e"/><g fill="#2a6b8a"><circle cx="22" cy="30" r="3.5"/><circle cx="78" cy="38" r="3.5"/><circle cx="30" cy="78" r="3.5"/><circle cx="74" cy="74" r="3.5"/><circle cx="50" cy="15" r="3.5"/></g></svg>
+            <div class="tl-text"><div class="tl-name">Ernest Rutherford</div><span class="model-tag">Nuclear model</span>
+              <p>A tiny, heavy, positive <strong>nucleus</strong> in the centre. Electrons are outside it. The atom is <strong>mostly empty space</strong>. (Gold foil experiment: coming up!)</p></div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-year">1913</div>
+          <div class="tl-row">
+            <svg viewBox="0 0 100 100" aria-label="Bohr model"><circle cx="50" cy="50" r="22" fill="none" stroke="#2a6b8a" stroke-width="1.5"/><circle cx="50" cy="50" r="40" fill="none" stroke="#2a6b8a" stroke-width="1.5"/><circle cx="50" cy="50" r="7" fill="#c85a1e"/><g fill="#2a6b8a"><circle cx="50" cy="28" r="4"/><circle cx="50" cy="72" r="4"/><circle cx="10" cy="50" r="4"/><circle cx="90" cy="50" r="4"/><circle cx="50" cy="10" r="4"/><circle cx="50" cy="90" r="4"/><circle cx="22" cy="22" r="4"/><circle cx="78" cy="78" r="4"/></g></svg>
+            <div class="tl-text"><div class="tl-name">Niels Bohr</div><span class="model-tag">Bohr (shell) model</span>
+              <p>Electrons travel in <strong>shells</strong> (also called <strong>energy levels</strong>) at set distances from the nucleus.</p></div>
+          </div>
+          <div class="callout orange" style="margin-top:10px;">
+            <div class="callout-label">🪜 Analogy: energy levels are like stairs</div>
+            You can stand on step 1 or step 2, but you can <strong>never float between two steps</strong>. Electrons are the same: they can only be on a shell, never between shells.<br>
+            Standing on a low step takes less energy than climbing high, so electrons fill the <strong>lowest shell first</strong>.
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-year">1932</div>
+          <div class="tl-row">
+            <svg viewBox="0 0 100 100" aria-label="nucleus with protons and neutrons"><circle cx="50" cy="50" r="40" fill="#fdfaf4" stroke="#ddd5c4" stroke-width="1.5"/><g stroke="#1a1408" stroke-width=".8"><circle cx="40" cy="42" r="10" fill="#c85a1e"/><circle cx="60" cy="42" r="10" fill="#9a9284"/><circle cx="50" cy="58" r="10" fill="#c85a1e"/><circle cx="34" cy="60" r="10" fill="#9a9284"/><circle cx="66" cy="60" r="10" fill="#c85a1e"/><circle cx="50" cy="34" r="10" fill="#9a9284"/></g><g fill="#fff" font-size="9" font-weight="700" text-anchor="middle"><text x="40" y="45">+</text><text x="50" y="61">+</text><text x="66" y="63">+</text></g></svg>
+            <div class="tl-text"><div class="tl-name">James Chadwick</div><span class="model-tag">Adds the neutron</span>
+              <p>Discovered the <strong>neutron</strong> (no charge). The nucleus holds <strong>protons</strong> and <strong>neutrons</strong>.</p></div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-year">1926 → today</div>
+          <div class="tl-row">
+            <svg viewBox="0 0 100 100" aria-label="electron cloud model"><defs><radialGradient id="gCloud" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#2a6b8a" stop-opacity=".75"/><stop offset="55%" stop-color="#2a6b8a" stop-opacity=".25"/><stop offset="100%" stop-color="#2a6b8a" stop-opacity="0"/></radialGradient></defs><circle cx="50" cy="50" r="46" fill="url(#gCloud)"/><circle cx="50" cy="50" r="5" fill="#c85a1e"/></svg>
+            <div class="tl-text"><div class="tl-name">Electron cloud model</div><span class="model-tag">Today's model</span>
+              <p>Electrons are in a <strong>fuzzy cloud</strong>, not neat circles. (Erwin Schrödinger and others.) We still use Bohr's shells in this course because they are simple and useful.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout grey">
+        <div class="callout-label">📚 Want to know how they discovered these?</div>
+        Read textbook <strong>Chapter 18.2</strong> to learn about the experiments behind each discovery.
+      </div>
+
+      <div class="talk">
+        <div class="talk-label">💬 Talk it through</div>
+        <div class="practice-q">
+          <div class="q-tag">Question 1</div>
+          <div class="q-text">Which subatomic particle was discovered <em>first</em>?</div>
+          <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+          <div class="answer-box">The <strong>electron</strong>, by J.J. Thomson in 1897.</div>
+        </div>
+        <div class="practice-q">
+          <div class="q-tag">Question 2</div>
+          <div class="q-text">Why did scientists keep changing the model of the atom?</div>
+          <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+          <div class="answer-box">Because <strong>new experiments gave new evidence</strong> that the old model could not explain.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="glossary-ribbon">
+    <button class="glossary-toggle" onclick="toggleGlossary(this)"><span>📖 Key Words on This Page</span><span class="g-arrow">▲</span></button>
+    <div class="glossary-panel">
+      <div class="glossary-item"><div><span class="g-word">Evidence</span><span class="g-phonetic">EV-ih-dense</span></div><div class="g-def">Information from experiments that supports or challenges an idea.</div></div>
+      <div class="glossary-item"><div><span class="g-word">Electron</span><span class="g-phonetic">ee-LEK-tron</span></div><div class="g-def">A tiny particle with a negative (−) charge, outside the nucleus.</div></div>
+      <div class="glossary-item"><div><span class="g-word">Proton</span><span class="g-phonetic">PRO-ton</span></div><div class="g-def">A particle with a positive (+) charge, in the nucleus.</div></div>
+      <div class="glossary-item"><div><span class="g-word">Neutron</span><span class="g-phonetic">NOO-tron</span></div><div class="g-def">A particle with no charge, in the nucleus.</div></div>
+      <div class="glossary-item"><div><span class="g-word">Shell / energy level</span><span class="g-phonetic">shel</span></div><div class="g-def">A layer around the nucleus where electrons can be.</div></div>
+    </div>
+  </div>
+  <div class="nav-bar"></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     SLIDE 3 — Dalton's atomic theory
+════════════════════════════════════════════ -->
+<div class="slide-page" id="slide-3" data-title="Dalton's Theory">
+  <div class="slide-inner">
+  <div class="slide-header"><span class="slide-tag">Part 1</span><span>Dalton's Atomic Theory</span><span class="slide-count"></span></div>
+  <div class="slide-body">
+    <h2>⚛️ Dalton's Atomic Theory (1808)</h2>
+    <div class="rule"></div>
+
+    <ul class="steps">
+      <li><span class="step-num">1</span><span class="step-text">All matter is made of atoms.</span></li>
+      <li><span class="step-num">2</span><span class="step-text">Atoms of the same element are <strong>identical</strong>. Atoms of different elements are different.</span></li>
+      <li><span class="step-num">3</span><span class="step-text">Atoms join in simple whole-number ratios to make compounds, like H<sub>2</sub>O (2 H : 1 O).</span></li>
+      <li><span class="step-num" style="background:var(--accent);">4</span><span class="step-text">⭐ <strong>In a chemical reaction, atoms are rearranged. They are never created, destroyed, or changed into a different element.</strong></span></li>
+    </ul>
+
+    <div class="callout grey">
+      <div class="callout-label">⚖️ The law of conservation of mass</div>
+      <strong>Mass before a reaction = mass after a reaction</strong>
+      <table class="eq">
+        <thead><tr><th></th><th>Reactants</th><th></th><th>Product</th></tr></thead>
+        <tbody>
+          <tr><td></td><td class="big">2H<sub>2</sub> + O<sub>2</sub></td><td class="big">→</td><td class="big">2H<sub>2</sub>O</td></tr>
+          <tr><td>Atoms</td><td>4 H + 2 O</td><td></td><td>4 H + 2 O <span class="tick">✓</span></td></tr>
+          <tr><td>Mass of H</td><td>4 × 1 amu = 4 amu</td><td></td><td>4 × 1 amu = 4 amu</td></tr>
+          <tr><td>Mass of O</td><td>2 × 16 amu = 32 amu</td><td></td><td>2 × 16 amu = 32 amu</td></tr>
+          <tr><td>Total</td><td><strong>36 amu</strong></td><td></td><td><strong>36 amu</strong> <span class="tick">✓</span></td></tr>
+        </tbody>
+      </table>
+      <div style="font-size:14px;color:var(--muted);">Masses use the most common isotopes: hydrogen = 1 amu, oxygen = 16 amu.<br><strong>amu</strong> (A-M-U) = <em>atomic mass unit</em>, a tiny unit for the mass of atoms. 1 amu ≈ the mass of one proton.</div>
+    </div>
+
+
+    <div class="talk">
+      <div class="talk-label">💬 Talk it through</div>
+      <div class="practice-q">
+        <div class="q-tag">Question 1 · 👍 true or 👎 false?</div>
+        <div class="q-text">A chemical reaction can turn iron atoms into gold atoms.</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer-box">👎 <strong>False.</strong> Dalton's idea 4: atoms are never changed into a different element in a chemical reaction. This is why the old alchemists could never make gold from other metals.</div>
+      </div>
+      <div class="practice-q">
+        <div class="q-tag">Question 2</div>
+        <div class="q-text">4 g of hydrogen reacts completely with 32 g of oxygen. How many grams of water are made?</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer-box"><strong>36 g.</strong> Mass is conserved: 4 g + 32 g = 36 g.</div>
+      </div>
+      <div class="practice-q">
+        <div class="q-tag">Question 3</div>
+        <div class="q-text">One of Dalton's ideas was later proved wrong. Which one?</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer-box"><strong>Idea 2</strong>: that all atoms of the same element are identical. <strong>Isotopes</strong> showed that atoms of the same element can have different numbers of neutrons, so different masses.</div>
+      </div>
+    </div>
+  </div>
+  <div class="glossary-ribbon">
+    <button class="glossary-toggle" onclick="toggleGlossary(this)"><span>📖 Key Words on This Page</span><span class="g-arrow">▲</span></button>
+    <div class="glossary-panel">
+      <div class="glossary-item"><div><span class="g-word">Compound</span><span class="g-phonetic">KOM-pound</span></div><div class="g-def">A substance made of two or more elements joined together, like H₂O.</div></div>
+      <div class="glossary-item"><div><span class="g-word">Ratio</span><span class="g-phonetic">RAY-shee-oh</span></div><div class="g-def">A comparison of two numbers, like 2 : 1.</div></div>
+      <div class="glossary-item"><div><span class="g-word">Conservation</span><span class="g-phonetic">kon-ser-VAY-shun</span></div><div class="g-def">Keeping something the same; not losing it.</div></div>
+      <div class="glossary-item"><div><span class="g-word">amu</span><span class="g-phonetic">A-M-U</span></div><div class="g-def">Atomic mass unit. A tiny unit for the mass of atoms. 1 amu ≈ mass of one proton.</div></div>
+    </div>
+  </div>
+  <div class="nav-bar"></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     SLIDE 4 — Gold foil experiment
+════════════════════════════════════════════ -->
+<div class="slide-page" id="slide-4" data-title="Gold Foil">
+  <div class="slide-inner">
+  <div class="slide-header"><span class="slide-tag">Part 2</span><span>The Gold Foil Experiment</span><span class="slide-count"></span></div>
+  <div class="slide-body">
+    <h2>✨ The Gold Foil Experiment (1911)</h2>
+    <div class="rule"></div>
+    <p><strong>Setup:</strong> Rutherford fired tiny <span class="hl">positive particles</span> at a sheet of gold foil. The foil was thinner than a hair.</p>
+
+    <div class="figure">
+      <svg viewBox="0 0 340 190" style="width:100%;max-width:440px;" aria-label="gold foil experiment diagram">
+        <rect x="8" y="78" width="46" height="34" rx="5" fill="#1a1408"/><text x="31" y="99" fill="#f5f0e8" font-size="10" text-anchor="middle">source</text>
+        <rect x="204" y="35" width="10" height="120" fill="#b8860b"/><text x="209" y="172" fill="#b8860b" font-size="11" text-anchor="middle" font-weight="700">gold foil</text>
+        <g stroke="#2a6b8a" stroke-width="2.2" fill="none">
+          <line x1="54" y1="86" x2="324" y2="86"/><line x1="54" y1="92" x2="326" y2="92"/><line x1="54" y1="98" x2="326" y2="98"/><line x1="54" y1="104" x2="324" y2="104"/>
+        </g>
+        <g stroke="#2a6b8a" stroke-width="2.2" fill="none"><polyline points="54,80 209,80 318,52"/><polyline points="54,110 209,110 316,140"/></g>
+        <g stroke="#c85a1e" stroke-width="2.6" fill="none"><polyline points="54,95 205,95 140,48"/></g>
+        <polygon points="140,48 150,51 145,58" fill="#c85a1e"/>
+        <text x="118" y="40" fill="#c85a1e" font-size="11" font-weight="700">bounced back!</text>
+      </svg>
+      <div class="caption">Most particles went straight through. A few bent. Very few bounced back (orange).</div>
+    </div>
+
+    <div class="practice-q">
+      <div class="q-tag">🤔 Predict first</div>
+      <div class="q-text">In the plum pudding model, the positive charge was <strong>spread out thinly</strong> through the whole atom, and there was <strong>no nucleus</strong>. What did people expect the particles to do?</div>
+      <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+      <div class="answer-box">They expected the particles to go <strong>straight through</strong>. Nothing in the atom was strong enough to push the fast particles off course.</div>
+    </div>
+
+    <div class="card card-accent-left">
+      <h4>What actually happened</h4>
+      <p>✅ Almost all particles <strong>went straight through</strong>.<br>
+      ↗️ A few particles <strong>bent</strong> a little to the side.<br>
+      ↩️ About <strong>1 in 8,000</strong> bounced off at a <strong>big angle</strong>. Some came almost <strong>straight back</strong>! 😮</p>
+    </div>
+    <p>🏏 Rutherford was shocked! It was like throwing a cricket ball at a sheet of paper and having it bounce back at you.</p>
+    <div class="callout dark">
+      <div class="callout-label">💡 Conclusion</div>
+      • Most particles went through → the atom is <strong>mostly empty space</strong>.<br>
+      • A few bounced back → there is a tiny, heavy, positive <strong>nucleus</strong> in the centre.
+    </div>
+
+    <div class="talk">
+      <div class="talk-label">💬 Talk it through</div>
+      <div class="practice-q">
+        <div class="q-tag">Question 1</div>
+        <div class="q-text">Why did most particles go straight through the gold foil?</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer-box">Because the atom is <strong>mostly empty space</strong>. Most particles never came near a nucleus.</div>
+      </div>
+      <div class="practice-q">
+        <div class="q-tag">Question 2</div>
+        <div class="q-text">Why did some particles bounce back?</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer-box">They hit (or came very close to) the tiny, heavy <strong>nucleus</strong>.</div>
+      </div>
+      <div class="practice-q">
+        <div class="q-tag">Question 3</div>
+        <div class="q-text">The particles were positive, and they bounced off the nucleus. What charge does the nucleus have?</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer-box"><strong>Positive.</strong> Like charges repel (push away), so a positive nucleus pushes positive particles away.</div>
+      </div>
+    </div>
+  </div>
+  <div class="glossary-ribbon">
+    <button class="glossary-toggle" onclick="toggleGlossary(this)"><span>📖 Key Words on This Page</span><span class="g-arrow">▲</span></button>
+    <div class="glossary-panel">
+      <div class="glossary-item"><div><span class="g-word">Foil</span><span class="g-phonetic">foyl</span></div><div class="g-def">A very thin sheet of metal.</div></div>
+      <div class="glossary-item"><div><span class="g-word">Predict</span><span class="g-phonetic">prih-DIKT</span></div><div class="g-def">To say what you think will happen before it happens.</div></div>
+      <div class="glossary-item"><div><span class="g-word">Repel</span><span class="g-phonetic">rih-PEL</span></div><div class="g-def">To push away. Like charges (+ and +) repel.</div></div>
+      <div class="glossary-item"><div><span class="g-word">Conclusion</span><span class="g-phonetic">kun-KLOO-zhun</span></div><div class="g-def">What you decide is true, based on the results.</div></div>
+    </div>
+  </div>
+  <div class="nav-bar"></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     SLIDE 5 — Mostly empty space
+════════════════════════════════════════════ -->
+<div class="slide-page" id="slide-5" data-title="Empty Space">
+  <div class="slide-inner">
+  <div class="slide-header"><span class="slide-tag">Part 2</span><span>Mostly Empty Space</span><span class="slide-count"></span></div>
+  <div class="slide-body">
+    <h2>🤯 Atoms Are Mostly Empty Space!</h2>
+    <div class="rule"></div>
+
+      <div class="card card-accent-left gold">
+        <h4>🏟️ Stadium and marble</h4>
+        <p>If an atom were as big as a <strong>cricket stadium</strong>, the nucleus would be the size of a <strong>marble</strong> in the centre. Everything else is (almost) empty.</p>
+      </div>
+      <div class="card card-accent-left blue">
+        <h4>🧊 All of humanity in a sugar cube</h4>
+        <p>If you squeezed out all the empty space, <strong>every person on Earth</strong> would fit into something about the size of a <strong>sugar cube</strong>. But that sugar cube would weigh hundreds of millions of tonnes!</p>
+        <p style="font-size: 0.75em; opacity: 0.7; margin-top: 0.5em;">📚 Sources: <em>Astronomy</em> magazine, "The cubic centimeter: a cosmic measuring cup" (March 2023) · Walpole et al., "The weight of nations," <em>BMC Public Health</em> 12:439 (2012): all adults on Earth ≈ 287 million tonnes</p>
+      </div>
+      <div class="callout orange">
+        <div class="callout-label">🧱 So why can't you walk through a wall?</div>
+        The electrons in your hand and the electrons in the wall are both <strong>negative</strong>. Negative charges <strong>push each other away</strong>, so your hand stops.
+      </div>
+
+    <div class="talk">
+      <div class="talk-label">💬 Talk it through</div>
+      <div class="practice-q">
+        <div class="q-tag">Question 1</div>
+        <div class="q-text">Where is almost all the mass of an atom?</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer-box">In the <strong>nucleus</strong> (protons and neutrons).</div>
+      </div>
+      <div class="practice-q">
+        <div class="q-tag">Question 2</div>
+        <div class="q-text">What takes up most of the <em>space</em> in an atom?</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer-box">The area where the <strong>electrons</strong> are, around the nucleus. It is mostly empty space.</div>
+      </div>
+      <div class="practice-q">
+        <div class="q-tag">Question 3</div>
+        <div class="q-text">When you sit on a chair, are your atoms <em>really</em> touching the chair's atoms?</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer-box">Not really! The electrons in your atoms and the chair's atoms <strong>repel</strong> each other, so you float a tiny distance above it.</div>
+      </div>
+    </div>
+  </div>
+  <div class="nav-bar"></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     SLIDE 6 — How small, can we see one?
+════════════════════════════════════════════ -->
+<div class="slide-page" id="slide-6" data-title="Size">
+  <div class="slide-inner">
+  <div class="slide-header"><span class="slide-tag">Part 2</span><span>How Small?</span><span class="slide-count"></span></div>
+  <div class="slide-body">
+    <h2>🔍 Can We See One?</h2>
+    <div class="rule"></div>
+
+    <div class="card card-accent-left purple">
+      <h4>👀 Can we see an atom?</h4>
+      <p>Atoms are too small for any normal microscope. In <strong>1981</strong>, scientists invented the <strong>scanning tunnelling microscope</strong> and saw single atoms for the first time. In 1989, scientists even moved 35 single atoms, one at a time, to spell a word!</p>
+    </div>
+    <div class="figure">
+      <img src="images/Atomic_resolution_Au100.jpeg" alt="Scanning tunnelling microscope image of a gold surface: rows of round bumps, each bump is one gold atom" onerror="this.outerHTML='<div class=&quot;img-missing&quot;>⚛️ Gold atoms image goes here<br>Atomic_resolution_Au100.jpeg</div>'">
+      <div class="caption">Each little bump is <strong>one gold atom</strong>! (Textbook Figure 18.5)</div>
+      <div class="credit">Image: Erwin Rossen, Eindhoven University of Technology, Wikimedia Commons, public domain</div>
+    </div>
+
+    <div class="callout grey">
+      <div class="callout-label">🤔 Can a gas be heavier than a solid?</div>
+      <table class="shell-table" style="margin:8px 0 12px;">
+        <thead><tr><th>Element</th><th>Mass of one atom</th><th>At room temperature</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Lithium (Li)</strong><br><span style="font-size:13px;color:var(--muted);">in phone batteries 🔋</span></td><td><strong>7 amu</strong></td><td>🧱 <strong>Solid</strong></td></tr>
+          <tr><td><strong>Xenon (Xe)</strong></td><td><strong>131 amu</strong></td><td>💨 <strong>Gas</strong></td></tr>
+        </tbody>
+      </table>
+      One xenon atom is about <strong>19 times heavier</strong> than one lithium atom, but xenon is a <strong>gas</strong>!<br><br>
+      👉 Being a solid or a gas depends on <strong>how strongly the particles hold onto each other</strong>, not on how heavy each particle is.<br>
+      👉 Gases feel light because their particles are <strong>far apart</strong>, with lots of empty space between them.
+    </div>
+
+    <div class="talk">
+      <div class="talk-label">💬 Talk it through</div>
+      <div class="practice-q">
+        <div class="q-tag">Question 1</div>
+        <div class="q-text">About how many atoms would fit across the width of a human hair?</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer-box">About <strong>1 million</strong>.</div>
+      </div>
+      <div class="practice-q">
+        <div class="q-tag">Question 2 · 👍 true or 👎 false?</div>
+        <div class="q-text">Heavy atoms are always solids.</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer-box">👎 <strong>False.</strong> Xenon atoms are heavy (131 amu), but xenon is a gas. Lithium atoms are light (7 amu), but lithium is a solid.</div>
+      </div>
+    </div>
+  </div>
+  <div class="glossary-ribbon">
+    <button class="glossary-toggle" onclick="toggleGlossary(this)"><span>📖 Key Words on This Page</span><span class="g-arrow">▲</span></button>
+    <div class="glossary-panel">
+      <div class="glossary-item"><div><span class="g-word">Microscope</span><span class="g-phonetic">MY-kruh-skope</span></div><div class="g-def">A tool that makes very small things look bigger. <em>micro-</em> = very small, <em>-scope</em> = look at.</div></div>
+      <div class="glossary-item"><div><span class="g-word">Mass</span><span class="g-phonetic">mas</span></div><div class="g-def">How much matter something has. Measured in grams (g), or amu for atoms.</div></div>
+      <div class="glossary-item"><div><span class="g-word">Particle</span><span class="g-phonetic">PAR-tih-kul</span></div><div class="g-def">A very small piece of matter.</div></div>
+    </div>
+  </div>
+  <div class="nav-bar"></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     SLIDE 7 — Three subatomic particles
+════════════════════════════════════════════ -->
+<div class="slide-page" id="slide-7" data-title="Particles">
+  <div class="slide-inner">
+  <div class="slide-header"><span class="slide-tag">Part 3</span><span>Subatomic Particles</span><span class="slide-count"></span></div>
+  <div class="slide-body">
+    <h2>🔴⚪🔵 The Three Subatomic Particles</h2>
+    <div class="rule"></div>
+
+    <table class="shell-table">
+      <thead><tr><th>Particle</th><th>Charge</th><th>Mass</th><th>Where?</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Proton</strong> (p<sup>+</sup>)</td><td><strong>+1</strong> ➕</td><td>1 amu</td><td>In the nucleus</td></tr>
+        <tr><td><strong>Neutron</strong> (n<sup>0</sup>)</td><td><strong>0</strong></td><td>1 amu</td><td>In the nucleus</td></tr>
+        <tr><td><strong>Electron</strong> (e<sup>−</sup>)</td><td><strong>−1</strong> ➖</td><td>almost 0<br><span style="font-size:13px;color:var(--muted);">1,840 times lighter than a proton</span></td><td>Outside the nucleus</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout green">
+      <div class="callout-label">🧠 Memory tricks</div>
+      <strong>P</strong>roton = <strong>P</strong>ositive ➕<br>
+      <strong>N</strong>eutron = <strong>N</strong>eutral (no charge)<br>
+      <strong>E</strong>lectron = <strong>E</strong>xterior (outside), and negative ➖
+    </div>
+
+    <div class="talk">
+      <div class="talk-label">💬 Talk it through · type your answer in the chat, press Enter on "3"</div>
+      <div class="practice-q">
+        <div class="q-tag">Question 1</div>
+        <div class="q-text">Which particles are in the nucleus?</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer-box"><strong>Protons and neutrons.</strong></div>
+      </div>
+      <div class="practice-q">
+        <div class="q-tag">Question 2</div>
+        <div class="q-text">Atoms have no overall charge. What does that tell you about protons and electrons?</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer-box">The number of <strong>protons = the number of electrons</strong>, so the + and − charges cancel out.</div>
+      </div>
+      <div class="practice-q">
+        <div class="q-tag">Question 3</div>
+        <div class="q-text">If an atom <em>gains</em> an extra electron, what charge will it have?</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer-box"><strong>Negative (−1)</strong>, because it now has one more electron than protons. This is called an <strong>ion</strong>. More about this next class! 👀</div>
+      </div>
+    </div>
+  </div>
+  <div class="glossary-ribbon">
+    <button class="glossary-toggle" onclick="toggleGlossary(this)"><span>📖 Key Words on This Page</span><span class="g-arrow">▲</span></button>
+    <div class="glossary-panel">
+      <div class="glossary-item"><div><span class="g-word">Charge</span><span class="g-phonetic">charj</span></div><div class="g-def">Positive (+), negative (−) or none (0). Opposite charges attract; like charges repel.</div></div>
+      <div class="glossary-item"><div><span class="g-word">Neutral</span><span class="g-phonetic">NOO-trul</span></div><div class="g-def">Having no overall charge.</div></div>
+      <div class="glossary-item"><div><span class="g-word">Exterior</span><span class="g-phonetic">ex-TEER-ee-er</span></div><div class="g-def">The outside part of something.</div></div>
+    </div>
+  </div>
+  <div class="nav-bar"></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     SLIDE 8 — Atomic number & mass number
+════════════════════════════════════════════ -->
+<div class="slide-page" id="slide-8" data-title="Atomic & Mass No.">
+  <div class="slide-inner">
+  <div class="slide-header"><span class="slide-tag">Part 3</span><span>Atomic &amp; Mass Number</span><span class="slide-count"></span></div>
+  <div class="slide-body">
+    <h2>🔢 Atomic Number and Mass Number</h2>
+    <div class="rule"></div>
+
+    <div class="two-col">
+      <div class="card card-accent-left blue">
+        <h4>Atomic number</h4>
+        <p>= number of <strong>protons</strong><br>It tells you <em>which element</em> it is. 8 protons = <strong>always</strong> oxygen.<br>In a neutral atom: <strong>electrons = protons</strong></p>
+      </div>
+      <div class="card card-accent-left">
+        <h4>Mass number</h4>
+        <p>= <strong>protons + neutrons</strong><br>(the particles in the nucleus)</p>
+      </div>
+    </div>
+
+    <div class="callout dark">
+      <div class="callout-label">⭐ Key formula</div>
+      <span style="font-size:20px;"><strong>Neutrons = mass number − atomic number</strong></span>
+    </div>
+
+    <div class="callout grey">
+      <div class="callout-label">✏️ Worked example: chromium-52</div>
+      <div class="tile-row">
+        <span class="nuclide"><span class="nums"><span>52</span><span>24</span></span>Cr</span>
+        <div class="tile-labels">top number <strong>52</strong> = mass number<br>bottom number <strong>24</strong> = atomic number</div>
+      </div>
+      <ul class="steps" style="margin-bottom:0;">
+        <li><span class="step-num">p</span><span class="step-text">Protons = <strong>24</strong></span></li>
+        <li><span class="step-num">e</span><span class="step-text">Electrons = <strong>24</strong></span></li>
+        <li><span class="step-num">n</span><span class="step-text">Neutrons = 52 − 24 = <strong>28</strong></span></li>
+      </ul>
+    </div>
+
+    <div class="callout blue">
+      <div class="callout-label">📋 Periodic table tip</div>
+      <div class="tile-row" style="margin:6px 0 0;">
+        <div class="pt-tile"><div class="z">11</div><div class="sym">Na</div><div class="nm">Sodium</div><div class="m">22.99</div></div>
+        <div class="tile-labels">The decimal number is an <strong>average</strong> mass.<br>Round it to get the most common mass number:<br>22.99 → <strong>23</strong></div>
+      </div>
+    </div>
+
+    <div class="talk">
+      <div class="talk-label">💬 Talk it through · type your answer in the chat</div>
+      <div class="practice-q">
+        <div class="q-tag">Question 1</div>
+        <div class="q-text">Fluorine-19 has atomic number 9. How many protons, electrons and neutrons does it have?</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer-box">Protons = <strong>9</strong>, electrons = <strong>9</strong>, neutrons = 19 − 9 = <strong>10</strong>.</div>
+      </div>
+      <div class="practice-q">
+        <div class="q-tag">Question 2</div>
+        <div class="q-text">An atom has 26 protons. Which element is it?</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer-box"><strong>Iron (Fe)</strong>, atomic number 26.</div>
+      </div>
+      <div class="practice-q">
+        <div class="q-tag">Question 3 · ⚠️ Common mistake</div>
+        <div class="q-text">A student says carbon-12 has 12 protons. What is wrong?</div>
+        <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+        <div class="answer-box"><strong>12 is the mass number</strong> (protons + neutrons). Carbon's atomic number is 6, so carbon-12 has <strong>6 protons and 6 neutrons</strong>.</div>
+      </div>
+    </div>
+  </div>
+  <div class="glossary-ribbon">
+    <button class="glossary-toggle" onclick="toggleGlossary(this)"><span>📖 Key Words on This Page</span><span class="g-arrow">▲</span></button>
+    <div class="glossary-panel">
+      <div class="glossary-item"><div><span class="g-word">Atomic number</span><span class="g-phonetic">uh-TOM-ik NUM-ber</span></div><div class="g-def">The number of protons in an atom. Each element has its own atomic number.</div></div>
+      <div class="glossary-item"><div><span class="g-word">Mass number</span><span class="g-phonetic">mas NUM-ber</span></div><div class="g-def">Protons + neutrons in an atom.</div></div>
+      <div class="glossary-item"><div><span class="g-word">Average</span><span class="g-phonetic">AV-rij</span></div><div class="g-def">A middle value found from a group of numbers.</div></div>
+    </div>
+  </div>
+  <div class="nav-bar"></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     SLIDE 9 — Isotopes
+════════════════════════════════════════════ -->
+<div class="slide-page" id="slide-9" data-title="Isotopes">
+  <div class="slide-inner">
+  <div class="slide-header"><span class="slide-tag">Part 3</span><span>Isotopes</span><span class="slide-count"></span></div>
+  <div class="slide-body">
+    <h2>🔁 Isotopes</h2>
+    <div class="rule"></div>
+    <p><strong>Isotopes</strong> are atoms of the <strong>same element</strong> (same number of protons) with <strong>different numbers of neutrons</strong>.</p>
+
+    <table class="shell-table">
+      <thead><tr><th>Isotope</th><th>Protons</th><th>Neutrons</th><th>Mass number</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Carbon-12</strong></td><td>6</td><td>6</td><td>12</td></tr>
+        <tr><td><strong>Carbon-13</strong></td><td>6</td><td><span class="hl">7</span></td><td>13</td></tr>
+        <tr><td><strong>Carbon-14</strong></td><td>6</td><td><span class="hl">8</span></td><td>14</td></tr>
+      </tbody>
+    </table>
+
+    <div class="card card-accent-left"><p>⚗️ Isotopes act the <strong>same in chemical reactions</strong>, because they have the same electrons.<br>
+      🏺 Carbon-14 is used to find the age of very old objects (<strong>carbon dating</strong>).<br>
+      ❌ Isotopes proved <strong>Dalton's idea 2</strong> wrong: not every atom of an element is identical!</p></div>
+
+    <div class="talk">
+      <div class="talk-label">💬 True or False? Tap your answer</div>
+      <div class="tf-card" data-answer="false">
+        <div class="tf-statement">Isotopes have different numbers of protons.</div>
+        <div class="tf-btns"><button onclick="tf(this,true)">True</button><button onclick="tf(this,false)">False</button></div>
+        <div class="tf-explain"><strong>False.</strong> Isotopes have the <strong>same</strong> number of protons but <strong>different numbers of neutrons</strong>.</div>
+      </div>
+      <div class="tf-card" data-answer="true">
+        <div class="tf-statement">Carbon-14 is heavier than carbon-12.</div>
+        <div class="tf-btns"><button onclick="tf(this,true)">True</button><button onclick="tf(this,false)">False</button></div>
+        <div class="tf-explain"><strong>True.</strong> Carbon-14 has 2 extra neutrons, so its mass number is 14, not 12.</div>
+      </div>
+      <div class="tf-card" data-answer="false">
+        <div class="tf-statement">Carbon-14 is a different element from carbon-12.</div>
+        <div class="tf-btns"><button onclick="tf(this,true)">True</button><button onclick="tf(this,false)">False</button></div>
+        <div class="tf-explain"><strong>False.</strong> Both have <strong>6 protons</strong>, so both are carbon.</div>
+      </div>
+    </div>
+
+  </div>
+  <div class="glossary-ribbon">
+    <button class="glossary-toggle" onclick="toggleGlossary(this)"><span>📖 Key Words on This Page</span><span class="g-arrow">▲</span></button>
+    <div class="glossary-panel">
+      <div class="glossary-item"><div><span class="g-word">Isotope</span><span class="g-phonetic">EYE-so-tope</span></div><div class="g-def">Atoms of the same element with different numbers of neutrons. <em>iso-</em> = same, <em>topos</em> = place.</div></div>
+      <div class="glossary-item"><div><span class="g-word">Carbon dating</span><span class="g-phonetic">KAR-bun DAY-ting</span></div><div class="g-def">Using carbon-14 to work out how old something is.</div></div>
+    </div>
+  </div>
+  <div class="nav-bar"></div>
+  </div>
+</div>
+
+
+<!-- Builds the key-word cards from KEY_WORDS. No need to edit. -->
+<script>
+(function () {
+  const grid = document.getElementById('vocab-grid');
+  if (typeof KEY_WORDS === 'undefined') {
+    grid.innerHTML = '<div class="img-missing">⚠️ The key words list has a typing mistake. Check the quote marks " " and commas in the EDIT HERE section.</div>';
+    return;
+  }
+  const esc = t => String(t || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const blank = '<span class="blank">______</span>';
+  grid.innerHTML = KEY_WORDS.map(w => `
+    <div class="vocab-card" onclick="this.classList.toggle('open')">
+      <div class="vocab-word">${esc(w.word)}</div>
+      <div class="vocab-say">🗣️ ${esc(w.say)}</div>
+      <div class="dari-front">
+        <span class="dari-word" dir="rtl" lang="fa">${w.dari ? esc(w.dari) : blank}</span>
+        <span class="dari-say">🗣️ ${w.dariSay ? esc(w.dariSay) : blank}</span>
+      </div>
+      <div class="vocab-hint">Tap to open ▾</div>
+      <div class="vocab-more">
+        ${esc(w.meaning)}
+        ${w.parts ? `<span class="word-parts">🧩 ${esc(w.parts)}</span>` : ''}
+        <span class="dari-meaning" dir="rtl" lang="fa">${w.dariMeaning ? esc(w.dariMeaning) : blank}</span>
+      </div>
+    </div>`).join('');
+})();
+</script>
+
+<!-- ════════════════════════════ JAVASCRIPT ════════════════════════════ -->
+<script>
+const slides = Array.from(document.querySelectorAll('.slide-page'));
+const TOTAL = slides.length;
+const LAST = TOTAL - 1;
+let current = 0;
+
+/* Build nav bars and slide counters */
+slides.forEach((s, i) => {
+  const title = s.dataset.title || '';
+  const count = s.querySelector('.slide-count');
+  if (count) count.textContent = i + ' / ' + LAST;
+  const nav = s.querySelector('.nav-bar');
+  if (!nav) return;
+  nav.innerHTML =
+    '<button class="nav-btn" onclick="changeSlide(-1)"' + (i === 0 ? ' disabled' : '') + '>← Back</button>' +
+    '<div class="nav-indicator">' + (i === 0 ? 'Start' : i + ' / ' + LAST) + '<span class="nav-title">' + title + '</span></div>' +
+    '<div class="nav-controls"><div class="jump-controls">' +
+    '<input type="number" min="0" max="' + LAST + '" class="jump-select" placeholder="0–' + LAST + '">' +
+    '<button class="jump-btn" onclick="jumpToSlide(this)">Go</button></div>' +
+    (i === LAST ? '<button class="nav-btn" disabled>End</button>' : '<button class="nav-btn" onclick="changeSlide(1)">Next →</button>') +
+    '</div>';
+});
+
+function goToSlide(index) {
+  slides[current].classList.remove('active');
+  current = Math.max(0, Math.min(LAST, index));
+  const next = slides[current];
+  next.classList.add('active');
+  const body = next.querySelector('.slide-body');
+  if (body) body.scrollTop = 0;
+  window.scrollTo(0, 0);
+  document.getElementById('progress-fill').style.width = ((current / LAST) * 100) + '%';
+}
+function changeSlide(dir) { goToSlide(current + dir); }
+function jumpToSlide(btn) {
+  const input = btn.closest('.nav-bar').querySelector('.jump-select');
+  const t = parseInt(input.value, 10);
+  if (!Number.isNaN(t)) goToSlide(t);
+}
+
+/* Keyboard arrows */
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT') return;
+  if (e.key === 'ArrowRight') changeSlide(1);
+  if (e.key === 'ArrowLeft') changeSlide(-1);
+});
+
+function toggleAnswer(btn) {
+  const box = btn.nextElementSibling;
+  box.classList.toggle('open');
+  btn.textContent = box.classList.contains('open') ? 'Hide Answer' : 'Show Answer';
+}
+function toggleGlossary(btn) {
+  btn.classList.toggle('open');
+  btn.nextElementSibling.classList.toggle('open');
+}
+
+/* Reveal one item at a time */
+function revealNext(btn) {
+  const seq = btn.previousElementSibling;
+  const next = seq.querySelector('.rv:not(.shown)');
+  if (next) next.classList.add('shown');
+  if (!seq.querySelector('.rv:not(.shown)')) { btn.disabled = true; btn.textContent = 'All revealed ✓'; }
+}
+
+/* True / False: correct = green, wrong = red + correct shown green */
+function tf(btn, choice) {
+  const card = btn.closest('.tf-card');
+  if (card.classList.contains('done')) return;
+  const answer = card.dataset.answer === 'true';
+  const btns = card.querySelectorAll('.tf-btns button');
+  const correctBtn = answer ? btns[0] : btns[1];
+  if (choice === answer) { btn.classList.add('right'); }
+  else { btn.classList.add('wrong'); correctBtn.classList.add('right'); }
+  card.classList.add('done');
+}
+
+document.getElementById('progress-fill').style.width = '0%';
+</script>
+</body>
+</html>
