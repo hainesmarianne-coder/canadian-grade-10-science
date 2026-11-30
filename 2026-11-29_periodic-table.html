@@ -3,71 +3,81 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
 <title>Periodic Table – SNC2D Grade 10 Science</title>
 <!--
   Teacher notes (Marianne)
   - Fully offline: no internet, fonts or libraries needed. Host on GitHub Pages like the flip deck.
-  - Key elements (bright) = H to Ca (first 20) + Mn, Fe, Ni, Cu, Zn, Br, Ag, I, Au, Hg, Pb.
-    Same set as Chemistry Dictionary Part 1. Edit the CORE object in the script to add or remove elements.
+  - Dark theme (near-black background) to save battery on phone screens.
+  - Phone-first layout: title bar, colour key (one swipeable row), table (periods 1–6), then a details card.
+    On phones (and inside previews) the details card sits under the table. On big screens it pops up.
+  - Key elements (coloured outline) = 31: H to Ca (first 20) + Mn, Fe, Ni, Cu, Zn, Br, Ag, I, Au, Hg, Pb.
+    Edit the CORE object in the script to add or remove elements.
+  - Period 7 and the lanthanide/actinide rows are left out on purpose (no key elements there).
   - Mass = atomic mass rounded to a whole number (Grade 10 convention for neutron counting).
   - Ion charges follow the SNC2D textbook (Naming Ionic Compounds, Tables 21.1 and 21.2).
-  - Keys: click/tap a tile, then use arrow keys to move; Enter opens; Esc closes.
+  - Keys: click a tile, then arrow keys move; Enter opens; Esc closes the pop-up.
 -->
 <style>
-:root{--tile:60px;--gap:3px;--navy:#1F4E79}
+:root{--tile:60px;--gap:3px;
+  --bg:#000;--panel:#0d0f11;--tile-bg:#121417;--line:#2a2f35;--ink:#e8eaed;--soft:#a3abb4;--dim:#5b636c;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}
 *{box-sizing:border-box}
-html{color-scheme:light}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#111;background:#fff;line-height:1.4}
-.wrap{padding:14px 12px 40px;max-width:1600px;margin:0 auto}
-h1{font-size:clamp(24px,4.4vw,36px);margin:4px 0 2px;color:var(--navy);line-height:1.15}
-.sub{margin:0 0 12px;color:#444;font-size:clamp(15px,2.6vw,18px)}
-details.intro{background:#EAF2F8;border-radius:12px;padding:10px 14px;margin:0 0 14px;font-size:clamp(15px,2.6vw,17px)}
-details.intro summary{font-weight:800;cursor:pointer;font-size:clamp(16px,2.9vw,19px);color:var(--navy)}
-.intro ul{margin:8px 0 4px;padding-left:20px}
-.intro li{margin:7px 0}
-.howto{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:10px 0 4px}
-.howto ul{margin:0;padding-left:18px}
-.sample{--tile:116px}
-.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 10px}
-.btn{font:inherit;font-size:16px;padding:9px 14px;border-radius:10px;border:2px solid var(--navy);background:#fff;color:var(--navy);font-weight:700;cursor:pointer}
-.btn[aria-pressed="true"]{background:var(--navy);color:#fff}
-.tip{font-size:15px;color:#444;margin:0 0 8px}
-.legend{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 4px}
-.legend-note{font-size:14px;color:#555;margin:0 0 12px}
-.chip{font:inherit;font-size:15px;display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:999px;border:1.5px solid #aaa;background:#fff;color:#111;cursor:pointer}
-.chip .sw{width:18px;height:18px;border-radius:4px;border:1px solid rgba(0,0,0,.35);display:inline-block;flex:none}
-.chip .sw.star{background:#fff;border:2px solid #111;font-size:12px;line-height:14px;text-align:center}
-.chip .sw.pair{background:#111;color:#fff;font-size:11px;line-height:16px;text-align:center;font-weight:800}
-.chip[aria-pressed="true"]{border-color:#111;box-shadow:inset 0 0 0 2px #111;font-weight:700}
+html{color-scheme:dark;-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.45}
+.wrap{padding:10px 6px 24px;max-width:1600px;margin:0 auto}
+@media (min-width:700px){.wrap{padding:16px 14px 32px}}
 
-.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;padding:2px 2px 8px}
-#grid{display:grid;gap:var(--gap);width:max-content;
-  grid-template-columns:calc(var(--tile)*.55) repeat(18,var(--tile));
-  grid-template-rows:auto auto auto repeat(7,var(--tile)) calc(var(--tile)*.3) repeat(2,var(--tile))}
-.gnum{text-align:center;font-weight:800;color:var(--navy);font-size:max(10px,calc(var(--tile)*.21));align-self:end}
-.gq{justify-self:center;align-self:center;font-weight:800;color:#fff;background:var(--navy);border-radius:999px;padding:1px max(3px,calc(var(--tile)*.08));font-size:max(9px,calc(var(--tile)*.18));line-height:1.25;margin:2px 0}
-.gq.none{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
-.gq.vary{justify-self:stretch;text-align:center;background:#fff;color:#333;border:0;border-radius:0;font-weight:700;font-size:max(9px,calc(var(--tile)*.15))}
-.gname{text-align:center;font-weight:700;color:#333;font-size:max(9px,calc(var(--tile)*.15));line-height:1.1;align-self:end;padding-bottom:2px}
-.gname.span{border-bottom:2px solid #7FA7E8}
-.pnum{display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--navy);font-size:max(10px,calc(var(--tile)*.21))}
-.flabel{display:flex;align-items:center;justify-content:flex-end;padding-right:4px;text-align:right;line-height:1.1;font-weight:700;color:#5d4037;font-size:max(9px,calc(var(--tile)*.15))}
-.ph{display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.1;border:1px dashed #BCAAA4;background:#EFEBE9;color:#5d4037;border-radius:max(3px,calc(var(--tile)*.08));font-size:max(8px,calc(var(--tile)*.16))}
+/* top bar */
+.top{display:flex;align-items:flex-end;gap:10px;margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.title{flex:1;min-width:0}
+.title h1{margin:0;font-size:clamp(17px,3.4vw,26px);font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1.1}
+.title .meta{margin-top:3px;font-family:var(--mono);font-size:11px;color:var(--soft);letter-spacing:.04em}
+.btn{touch-action:manipulation;font:inherit;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:7px 12px;border:1px solid var(--ink);border-radius:0;background:transparent;color:var(--ink);cursor:pointer;white-space:nowrap}
+.btn[aria-pressed="true"]{background:var(--ink);color:#000}
+@media (min-width:700px){.btn{font-size:13px;padding:9px 16px}.title .meta{font-size:13px}}
 
-.el{position:relative;display:block;width:var(--tile);height:var(--tile);padding:0;margin:0;font:inherit;text-align:center;cursor:pointer;overflow:hidden;
-  color:#111;background:var(--c);border:2px solid #222;border-radius:max(3px,calc(var(--tile)*.08))}
-.el.other{background:#F3F4F6;color:#9AA0A6;border:1px solid #DFE2E6;box-shadow:inset 0 calc(var(--tile)*-.07) 0 var(--c)}
-.el:focus-visible{outline:3px solid #000;outline-offset:2px;z-index:2}
+/* colour key: one swipeable row on phones, wraps on big screens */
+.legend{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:0 0 8px;margin:0 0 4px}
+.legend::-webkit-scrollbar{display:none}
+@media (min-width:900px){.legend{flex-wrap:wrap;overflow:visible}}
+.chip{touch-action:manipulation;flex:none;font:inherit;font-size:12px;display:inline-flex;align-items:center;gap:6px;padding:5px 8px;border:1px solid var(--line);border-radius:0;background:transparent;color:var(--soft);cursor:pointer;white-space:nowrap}
+@media (min-width:700px){.chip{font-size:14px;padding:6px 10px}}
+.chip .sw{width:10px;height:10px;display:inline-block;flex:none;background:var(--c)}
+.chip .sw.key{background:transparent;border:1.5px solid var(--ink)}
+.chip .sw.pair{width:auto;height:auto;background:var(--ink);color:#000;font-family:var(--mono);font-size:9px;font-weight:700;padding:0 2px;line-height:1.3}
+.chip[aria-pressed="true"]{border-color:var(--ink);color:var(--ink);background:#1a1d21}
+
+/* table */
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;padding:2px 0 4px}
+#grid{display:grid;gap:var(--gap);width:max-content;margin:0 auto;
+  grid-template-columns:calc(var(--tile)*.45) repeat(18,var(--tile));
+  grid-template-rows:auto auto auto repeat(6,var(--tile))}
+.gnum{text-align:center;font-family:var(--mono);font-weight:700;color:var(--soft);font-size:max(9px,calc(var(--tile)*.19));align-self:end}
+.gq{justify-self:center;align-self:center;font-family:var(--mono);font-weight:700;color:var(--ink);border:1px solid var(--soft);padding:0 max(2px,calc(var(--tile)*.07));font-size:max(8px,calc(var(--tile)*.17));line-height:1.35;margin:2px 0;white-space:nowrap}
+.gq.none{color:var(--dim);border-color:var(--dim)}
+.gq.vary{justify-self:stretch;text-align:center;border:0;color:var(--dim);font-family:inherit;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:max(8px,calc(var(--tile)*.13))}
+.gname{text-align:center;font-weight:600;color:var(--soft);letter-spacing:.04em;text-transform:uppercase;font-size:max(8px,calc(var(--tile)*.12));line-height:1.15;align-self:end;padding-bottom:3px}
+.gname.span{border-bottom:1px solid var(--line)}
+.pnum{display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:700;color:var(--soft);font-size:max(9px,calc(var(--tile)*.19))}
+.ph{display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.1;border:1px dashed var(--line);color:var(--dim);font-family:var(--mono);font-size:max(7px,calc(var(--tile)*.15))}
+
+.el{position:relative;display:block;touch-action:manipulation;-webkit-tap-highlight-color:rgba(255,255,255,.15);width:var(--tile);height:var(--tile);padding:0;margin:0;font:inherit;text-align:center;cursor:pointer;overflow:hidden;
+  color:var(--ink);background:var(--tile-bg);border:2px solid var(--c);border-radius:2px}
+.el.other{background:#0a0b0d;color:var(--dim);border:1px solid #1b1e22;box-shadow:inset 0 -2px 0 var(--c)}
+.el:focus-visible{outline:2px solid #fff;outline-offset:2px;z-index:2}
+.el.sel{outline:2px solid #fff;outline-offset:1px;z-index:3}
 .el span{position:absolute;line-height:1}
-.el .z{left:5%;top:5%;font-size:calc(var(--tile)*.17);font-weight:700}
-.el .q{right:5%;top:5%;font-size:calc(var(--tile)*.16);font-weight:800}
-.el .s{left:0;right:0;top:24%;font-size:calc(var(--tile)*.36);font-weight:800}
-.el .n{left:0;right:0;top:61%;font-size:calc(var(--tile)*.13);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 2px}
-.el .m{left:6%;bottom:5%;font-size:calc(var(--tile)*.16);font-weight:600}
-.el .d{right:5%;bottom:5%;font-size:calc(var(--tile)*.14);font-weight:800;background:#111;color:#fff;border-radius:4px;padding:1px 3px}
+.el .z{left:6%;top:6%;font-family:var(--mono);font-size:calc(var(--tile)*.16);color:var(--soft)}
+.el .q{right:6%;top:6%;font-family:var(--mono);font-size:calc(var(--tile)*.15);font-weight:700;color:var(--ink)}
+.el .s{left:0;right:0;top:25%;font-size:calc(var(--tile)*.36);font-weight:700;color:var(--c)}
+.el .n{left:0;right:0;top:61%;font-size:calc(var(--tile)*.125);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 2px;color:var(--soft)}
+.el .m{left:6%;bottom:6%;font-family:var(--mono);font-size:calc(var(--tile)*.15);color:var(--soft)}
+.el .d{right:5%;bottom:5%;font-family:var(--mono);font-size:calc(var(--tile)*.13);font-weight:700;background:var(--c);color:#000;padding:1px 2px}
 .el .d sub{font-size:.75em;vertical-align:-.15em}
-.el .dot{display:none;right:9%;top:9%;width:min(7px,20%);height:min(7px,20%);border-radius:50%;background:#111}
-.el.other .s{font-weight:700}
+.el .dot{display:none;right:9%;top:9%;width:min(5px,18%);height:min(5px,18%);background:#fff}
+.el.other .s{color:var(--dim);font-weight:600}
+.el.other .z{color:#3d434a}
 /* size tiers (set on #grid by the script) */
 #grid.noname .el .n{display:none}
 #grid.noname .el .s{top:30%;font-size:calc(var(--tile)*.4)}
@@ -78,95 +88,118 @@ details.intro summary{font-weight:800;cursor:pointer;font-size:clamp(16px,2.9vw,
 #grid.tiny .el .z{display:none}
 #grid.tiny .el .s{top:50%;transform:translateY(-50%);font-size:calc(var(--tile)*.5)}
 #grid.tiny .el{border-width:1.5px}
+#grid.tiny .el.other{border-width:1px}
 #grid.compact .gname,#grid.tiny .gname{display:none}
-/* spotlight and hide */
-#grid.spot .el:not(.lit){opacity:.13}
-#grid.spot .el.lit.other{color:#555;background:#E3E6EA}
-#grid.hideothers .el.other,#grid.hideothers .ph,#grid.hideothers .flabel{visibility:hidden}
+/* spotlight */
+#grid.spot .el:not(.lit){opacity:.12}
+#grid.spot .el.lit.other .s{color:var(--soft)}
 
-/* detail panel */
-#shade{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;z-index:10}
-#sheet{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(560px,100%);max-height:90vh;overflow:auto;background:#fff;
-  border-radius:16px 16px 0 0;box-shadow:0 -6px 30px rgba(0,0,0,.3);z-index:11;display:none;padding-bottom:16px}
-@media (min-width:800px){#sheet{bottom:auto;top:50%;transform:translate(-50%,-50%);border-radius:16px}}
+/* details card: pop-up on big screens, card under the table on phones/previews */
+#shade{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.75);display:none;z-index:10}
+#sheet{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,96vw);max-height:90vh;overflow:auto;background:var(--panel);
+  border:1px solid var(--line);border-radius:2px;z-index:11;display:none;padding-bottom:14px}
 body.open #shade,body.open #sheet{display:block}
-.sh-head{position:relative;display:flex;gap:14px;align-items:center;padding:16px 56px 16px 16px;background:var(--c);border-bottom:2px solid #111;border-radius:inherit;border-bottom-left-radius:0;border-bottom-right-radius:0}
-.sh-head.grey{background:#ECEFF1}
-.sh-sym{font-size:54px;font-weight:800;line-height:1;min-width:88px;text-align:center;background:rgba(255,255,255,.65);border-radius:10px;padding:10px 6px}
-.sh-name{font-size:26px;font-weight:800;line-height:1.15}
-.sh-tag{font-size:16px;margin-top:4px;font-weight:600}
-.close{position:absolute;right:10px;top:10px;width:40px;height:40px;border-radius:50%;border:2px solid #111;background:#fff;font-size:22px;font-weight:800;cursor:pointer;line-height:1}
-.rows{padding:4px 16px}
-.row{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #e6e6e6;font-size:17px}
+body.inline #sheet{display:block;position:relative;left:auto;top:auto;transform:none;width:auto;max-width:640px;max-height:none;margin:12px auto 4px;scroll-margin-top:8px;z-index:auto}
+body.inline #shade{display:none !important}
+body.inline.cardoff #sheet{display:none}
+.sh-head{position:relative;display:flex;gap:14px;align-items:center;padding:14px 56px 14px 14px;border-bottom:1px solid var(--line);border-left:4px solid var(--c)}
+.sh-head.grey{border-left-color:var(--dim)}
+.sh-head.help{border-left-color:var(--ink)}
+.sh-sym{font-size:40px;font-weight:700;line-height:1;min-width:70px;text-align:center;color:var(--c);border:2px solid var(--c);padding:10px 4px}
+.sh-head.grey .sh-sym{color:var(--soft);border-color:var(--dim)}
+.sh-name{font-size:22px;font-weight:700;line-height:1.15}
+.sh-head.help .sh-name{font-size:14px;letter-spacing:.12em;text-transform:uppercase}
+.sh-tag{font-size:11px;margin-top:5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
+.sh-head.grey .sh-tag{color:var(--soft)}
+.close{touch-action:manipulation;position:absolute;right:10px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:1px solid var(--soft);border-radius:0;background:transparent;font-size:20px;line-height:1;cursor:pointer;color:var(--ink)}
+.rows{padding:2px 14px}
+.row{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #1b1e22;font-size:16px}
 .row:last-child{border-bottom:0}
-.row b{flex:0 0 112px;color:var(--navy)}
-.row .why{display:block;color:#444;font-size:15px;margin-top:3px}
-.callout{margin:8px 16px 0;background:#F1F3F5;border-radius:10px;padding:10px 12px;font-size:16px}
-
-footer{margin-top:28px;font-size:14px;color:#555;text-align:center}
+.row > b{flex:0 0 96px;color:var(--soft);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding-top:4px}
+.row .why{display:block;color:var(--soft);font-size:14px;margin-top:3px}
+.row .num{font-family:var(--mono)}
+.row div b{color:#fff;font-weight:700}
+.callout{margin:10px 14px 0;border-left:3px solid var(--soft);background:#15181c;padding:9px 12px;font-size:15px;color:var(--ink)}
+.callout b.lbl{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin-right:6px}
+@media (min-width:700px){.sh-sym{font-size:50px;min-width:84px}.sh-name{font-size:26px}.row{font-size:17px}.row > b{flex-basis:110px}.row .why{font-size:15px}}
+/* extra facts */
+.more{margin:4px 14px 0;padding-top:4px;border-top:1px solid var(--line)}
+.more .mh{margin:12px 0 4px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.more ul{margin:0;padding-left:18px;font-size:15px}
+.more li{margin:4px 0}
+.more li::marker{color:var(--dim)}
+.more ul.seen li{font-family:var(--mono);font-size:14px}
+.more p{margin:0;font-size:15px}
+/* help content */
+.help-body{padding:8px 14px 0;font-size:15px}
+.help-body ul{margin:8px 0;padding-left:18px}
+.help-body li{margin:7px 0}
+.help-body li::marker{color:var(--dim)}
+.help-body b{color:#fff}
+.howto{display:flex;gap:14px;align-items:center;margin:6px 0 4px;padding-bottom:10px;border-bottom:1px solid #1b1e22}
+.howto ul{margin:0;padding-left:16px;font-size:14px}
+.howto li{margin:3px 0}
+.sample{--tile:88px;flex:none}
+footer{margin-top:18px;padding-top:8px;border-top:1px solid #1b1e22;font-family:var(--mono);font-size:11px;color:var(--dim);text-align:center}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>🧪 Periodic Table</h1>
-  <p class="sub">SNC2D Grade 10 Science ⭐ The bright elements come up most often. Learn these first. Tap any element to learn more.</p>
-
-  <details class="intro" id="intro" open>
-    <summary>📖 How to use this table</summary>
-    <div class="howto">
-      <div class="sample" id="sample"></div>
-      <ul>
-        <li><b>Top left</b> = atomic number (number of protons)</li>
-        <li><b>Big letters</b> = symbol</li>
-        <li><b>Middle</b> = name</li>
-        <li><b>Bottom left</b> = mass (rounded to a whole number)</li>
-        <li><b>Top right</b> = ion charge</li>
-        <li><b>Black badge</b> (like Cl<sub>2</sub>) = it comes in pairs</li>
-      </ul>
+  <div class="top">
+    <div class="title">
+      <h1>Periodic Table</h1>
+      <div class="meta">SNC2D · Grade 10 Science</div>
     </div>
-    <ul>
-      <li>⭐ <b>Bright colour + dark border</b> = a key element. These come up most often in tests, so learn them first. <b>Grey</b> = comes up less often. Learn the key elements first.</li>
-      <li><b>Group</b> (GROOP) = a column ↕. <b>Period</b> (PEER-ee-ud) = a row ↔. Elements in the same group behave in similar ways.</li>
-      <li><b>Group charge:</b> the dark label under each group number is the usual ion charge for that group. Example: Group 17 → 1−, so chlorine makes Cl<sup>−</sup>. Group 14 (—) usually shares electrons instead. Transition metals (groups 3–12) can have different charges, so check the element.</li>
-      <li><b>Ion charge:</b> metals <b>lose</b> electrons and become positive (+). These are <b>cations</b> (KAT-eye-ons). Non-metals <b>gain</b> electrons and become negative (−). These are <b>anions</b> (AN-eye-ons).</li>
-      <li><b>Mass:</b> use it to find neutrons. Neutrons = mass − atomic number. Example: Na → 23 − 11 = 12 neutrons.</li>
-      <li><b>Pairs:</b> <b>diatomic</b> (dy-uh-TOM-ik) means "two atoms" (<i>di-</i> = two). These 7 elements are always found as pairs: H<sub>2</sub> N<sub>2</sub> O<sub>2</sub> F<sub>2</sub> Cl<sub>2</sub> Br<sub>2</sub> I<sub>2</sub>. 💡 Starting at element 7 (N), they make a big <b>"7" shape</b> on the table! Tap <b>Pairs</b> in the key to see it.</li>
-      <li>📱 <b>On a phone:</b> tap any element to see its details. Turn your phone sideways for bigger tiles.</li>
-    </ul>
-  </details>
-
-  <div class="bar">
-    <button class="btn" id="hide" aria-pressed="false">🙈 Hide grey elements</button>
+    <button class="btn" id="helpBtn" type="button" aria-pressed="false">Help</button>
   </div>
-  <p class="tip" id="tip">📱 On a phone: tap any element to see all its details. Turn your phone sideways for bigger tiles.</p>
 
-  <div class="legend" id="legend" aria-label="Key: tap a colour to spotlight it"></div>
-  <p class="legend-note">Key: tap a colour to spotlight that type. Tap it again to show everything.</p>
+  <div class="legend" id="legend" aria-label="Colour key: tap a colour to spotlight it"></div>
 
   <div class="tablewrap" id="tablewrap"><div id="grid" aria-label="Periodic table"></div></div>
 
+  <div id="sheet" role="dialog" aria-labelledby="sh-name"></div>
 
-  <footer>SNC2D Grade 10 Science · Masses rounded to whole numbers · Works with no internet</footer>
+  <footer>Masses rounded to whole numbers · Works with no internet</footer>
 </div>
-
 <div id="shade"></div>
-<div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-name"></div>
+
+<template id="helpTpl">
+  <div class="howto">
+    <div class="sample" id="sample"></div>
+    <ul>
+      <li><b>Top left</b>: atomic number</li>
+      <li><b>Big letters</b>: symbol</li>
+      <li><b>Bottom left</b>: mass</li>
+      <li><b>Top right</b>: ion charge</li>
+      <li><b>Badge (X<sub>2</sub>)</b>: comes in pairs</li>
+    </ul>
+  </div>
+  <ul>
+    <li><b>Tap any element</b> to see its details. Turn your phone sideways for bigger tiles.</li>
+    <li><b>Coloured outline</b> = a key element. These come up most often in tests, so learn them first. <b>Dim grey</b> = comes up less often.</li>
+    <li><b>Colour key:</b> tap a colour at the top to spotlight that type. Tap it again to show everything.</li>
+    <li><b>Group</b> (GROOP) = a column ↕. <b>Period</b> (PEER-ee-ud) = a row ↔. Elements in the same group behave in similar ways.</li>
+    <li><b>Group charge:</b> the boxed label under each group number is the usual ion charge for that group. Example: Group 17 → 1−, so chlorine makes Cl<sup>−</sup>. Group 14 (—) usually shares electrons instead. Transition metals (groups 3–12) can have different charges, so check the element.</li>
+    <li><b>Ion charge:</b> metals <b>lose</b> electrons and become positive (+): <b>cations</b> (KAT-eye-ons). Non-metals <b>gain</b> electrons and become negative (−): <b>anions</b> (AN-eye-ons).</li>
+    <li><b>Mass:</b> neutrons = mass − atomic number. Example: Na → 23 − 11 = 12 neutrons.</li>
+    <li><b>Pairs:</b> <b>diatomic</b> (dy-uh-TOM-ik) means "two atoms" (<i>di-</i> = two). These 7 elements are always found as pairs: H<sub>2</sub> N<sub>2</sub> O<sub>2</sub> F<sub>2</sub> Cl<sub>2</sub> Br<sub>2</sub> I<sub>2</sub>. Starting at element 7 (N), they make a big "7" shape. Tap <b>Pairs</b> in the colour key to see it.</li>
+  </ul>
+</template>
 
 <script>
 // ---------------------------------------------------------------- DATA
-const SYM = "H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr Rf Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts Og".split(" ");
-const NAMES = "Hydrogen,Helium,Lithium,Beryllium,Boron,Carbon,Nitrogen,Oxygen,Fluorine,Neon,Sodium,Magnesium,Aluminum,Silicon,Phosphorus,Sulfur,Chlorine,Argon,Potassium,Calcium,Scandium,Titanium,Vanadium,Chromium,Manganese,Iron,Cobalt,Nickel,Copper,Zinc,Gallium,Germanium,Arsenic,Selenium,Bromine,Krypton,Rubidium,Strontium,Yttrium,Zirconium,Niobium,Molybdenum,Technetium,Ruthenium,Rhodium,Palladium,Silver,Cadmium,Indium,Tin,Antimony,Tellurium,Iodine,Xenon,Cesium,Barium,Lanthanum,Cerium,Praseodymium,Neodymium,Promethium,Samarium,Europium,Gadolinium,Terbium,Dysprosium,Holmium,Erbium,Thulium,Ytterbium,Lutetium,Hafnium,Tantalum,Tungsten,Rhenium,Osmium,Iridium,Platinum,Gold,Mercury,Thallium,Lead,Bismuth,Polonium,Astatine,Radon,Francium,Radium,Actinium,Thorium,Protactinium,Uranium,Neptunium,Plutonium,Americium,Curium,Berkelium,Californium,Einsteinium,Fermium,Mendelevium,Nobelium,Lawrencium,Rutherfordium,Dubnium,Seaborgium,Bohrium,Hassium,Meitnerium,Darmstadtium,Roentgenium,Copernicium,Nihonium,Flerovium,Moscovium,Livermorium,Tennessine,Oganesson".split(",");
+const SYM = "H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn".split(" ");
+const NAMES = "Hydrogen,Helium,Lithium,Beryllium,Boron,Carbon,Nitrogen,Oxygen,Fluorine,Neon,Sodium,Magnesium,Aluminum,Silicon,Phosphorus,Sulfur,Chlorine,Argon,Potassium,Calcium,Scandium,Titanium,Vanadium,Chromium,Manganese,Iron,Cobalt,Nickel,Copper,Zinc,Gallium,Germanium,Arsenic,Selenium,Bromine,Krypton,Rubidium,Strontium,Yttrium,Zirconium,Niobium,Molybdenum,Technetium,Ruthenium,Rhodium,Palladium,Silver,Cadmium,Indium,Tin,Antimony,Tellurium,Iodine,Xenon,Cesium,Barium,Lanthanum,Cerium,Praseodymium,Neodymium,Promethium,Samarium,Europium,Gadolinium,Terbium,Dysprosium,Holmium,Erbium,Thulium,Ytterbium,Lutetium,Hafnium,Tantalum,Tungsten,Rhenium,Osmium,Iridium,Platinum,Gold,Mercury,Thallium,Lead,Bismuth,Polonium,Astatine,Radon".split(",");
 
 const CATS = {
-  alkali:    {label:"Alkali metal",         pron:"AL-kuh-lie",  color:"#FF7043", kind:"Metal"},
-  alkaline:  {label:"Alkaline earth metal", pron:"AL-kuh-line", color:"#FFCA28", kind:"Metal"},
-  transition:{label:"Transition metal",     pron:"tran-ZISH-un",color:"#7FA7E8", kind:"Metal"},
-  other:     {label:"Other metal",          pron:"",            color:"#4DB6AC", kind:"Metal"},
-  metalloid: {label:"Metalloid",            pron:"MET-uh-loyd", color:"#C589D4", kind:"Metalloid (in between a metal and a non-metal)"},
-  nonmetal:  {label:"Non-metal",            pron:"",            color:"#9CCC65", kind:"Non-metal"},
+  alkali:    {label:"Alkali metal",         pron:"AL-kuh-lie",  color:"#FF8A65", kind:"Metal"},
+  alkaline:  {label:"Alkaline earth metal", pron:"AL-kuh-line", color:"#FFD54F", kind:"Metal"},
+  transition:{label:"Transition metal",     pron:"tran-ZISH-un",color:"#82B1FF", kind:"Metal"},
+  other:     {label:"Other metal",          pron:"",            color:"#4DD0C0", kind:"Metal"},
+  metalloid: {label:"Metalloid",            pron:"MET-uh-loyd", color:"#CE93D8", kind:"Metalloid (in between a metal and a non-metal)"},
+  nonmetal:  {label:"Non-metal",            pron:"",            color:"#AED581", kind:"Non-metal"},
   halogen:   {label:"Halogen",              pron:"HAL-oh-jen",  color:"#F48FB1", kind:"Non-metal"},
-  noble:     {label:"Noble gas",            pron:"NOH-bul",     color:"#B2EBF2", kind:"Non-metal"},
-  fblock:    {label:"Lanthanides & actinides", pron:"",         color:"#BCAAA4", kind:"Metal"}
+  noble:     {label:"Noble gas",            pron:"NOH-bul",     color:"#80DEEA", kind:"Non-metal"}
 };
 
 const GROUPS = {
@@ -177,8 +210,9 @@ const GROUPS = {
 const GROUP_CHARGE = {1:"1+", 2:"2+", 13:"3+", 14:"—", 15:"3−", 16:"2−", 17:"1−", 18:"0"};
 function groupName(g){ return (g >= 3 && g <= 12) ? ["Transition metals","tran-ZISH-un"] : GROUPS[g]; }
 
-// Key (bright) elements. m = rounded mass, q = charge shown on tile, ion/why = detail panel, di = diatomic.
+// Key (bright) elements. m = rounded mass, q = charge shown on tile, ion/why = detail card, di = diatomic.
 const NOBLE_WHY = "Noble gas: it is already stable (full outer shell), so it does not form ions.";
+const TM_WHY = "Transition metals can have more than one charge. The Roman numeral in the name tells you which one.";
 const CORE = {
   H:  {m:1,   q:"1+",    ion:"H<sup>+</sup> (hydrogen ion), found in acids", why:"Loses 1 electron. In molecules like H<sub>2</sub>O, hydrogen shares electrons instead.", di:1,
        note:"Hydrogen sits in Group 1, but it is <b>not</b> an alkali metal. It is a non-metal gas."},
@@ -202,19 +236,118 @@ const CORE = {
   K:  {m:39,  q:"1+",    ion:"K<sup>+</sup> (potassium ion)", why:"Group 1 → loses 1 electron → 1+"},
   Ca: {m:40,  q:"2+",    ion:"Ca<sup>2+</sup> (calcium ion)", why:"Group 2 → loses 2 electrons → 2+"},
   Mn: {m:55,  q:"2+",    ion:"Mn<sup>2+</sup> manganese(II)", why:"Manganese is usually 2+ in SNC2D problems. Its name still uses the Roman numeral: manganese(II). It is also in the permanganate ion, MnO<sub>4</sub><sup>−</sup>."},
-  Fe: {m:56,  q:"2+/3+", ion:"Fe<sup>2+</sup> iron(II) <b>or</b> Fe<sup>3+</sup> iron(III)", why:"Transition metals can have more than one charge. The Roman numeral in the name tells you which one."},
+  Fe: {m:56,  q:"2+/3+", ion:"Fe<sup>2+</sup> iron(II) <b>or</b> Fe<sup>3+</sup> iron(III)", why:TM_WHY},
   Ni: {m:59,  q:"2+",    ion:"Ni<sup>2+</sup> nickel(II)", why:"Nickel is usually 2+. Its name still uses the Roman numeral: nickel(II)."},
-  Cu: {m:64,  q:"1+/2+", ion:"Cu<sup>+</sup> copper(I) <b>or</b> Cu<sup>2+</sup> copper(II)", why:"Transition metals can have more than one charge. The Roman numeral in the name tells you which one."},
+  Cu: {m:64,  q:"1+/2+", ion:"Cu<sup>+</sup> copper(I) <b>or</b> Cu<sup>2+</sup> copper(II)", why:TM_WHY},
   Zn: {m:65,  q:"2+",    ion:"Zn<sup>2+</sup> (zinc ion)", why:"Zinc has only one charge, so its name has no Roman numeral."},
   Br: {m:80,  q:"1−",    ion:"Br<sup>−</sup> (bromide ion)", why:"Group 17 → gains 1 electron → 1−", di:1, note:"Bromine is a liquid at room temperature."},
   Ag: {m:108, q:"1+",    ion:"Ag<sup>+</sup> (silver ion)", why:"Silver has only one charge, so its name has no Roman numeral."},
   I:  {m:127, q:"1−",    ion:"I<sup>−</sup> (iodide ion)", why:"Group 17 → gains 1 electron → 1−", di:1},
-  Au: {m:197, q:"1+/3+", ion:"Au<sup>+</sup> gold(I) <b>or</b> Au<sup>3+</sup> gold(III)", why:"Transition metals can have more than one charge. The Roman numeral in the name tells you which one."},
+  Au: {m:197, q:"1+/3+", ion:"Au<sup>+</sup> gold(I) <b>or</b> Au<sup>3+</sup> gold(III)", why:TM_WHY},
   Hg: {m:201, q:"1+/2+", ion:"Hg<sub>2</sub><sup>2+</sup> mercury(I) <b>or</b> Hg<sup>2+</sup> mercury(II)", why:"Mercury(I) is two Hg atoms joined together (Hg<sub>2</sub><sup>2+</sup>), so each Hg is 1+.", note:"Mercury is a liquid at room temperature."},
   Pb: {m:207, q:"2+/4+", ion:"Pb<sup>2+</sup> lead(II) <b>or</b> Pb<sup>4+</sup> lead(IV)", why:"Lead is not a transition metal, but it can still have two charges. The Roman numeral tells you which one."}
 };
 
-// Position on the table. g = group (column), p = period (row), f = index in the lanthanide/actinide row.
+// Extra facts for key elements: seen = compounds from the textbook/tests, life = everyday life and uses, from = where it comes from.
+// Digits after a letter or ")" are shown as subscripts automatically (H2O -> H₂O).
+const EXTRA = {
+  H:  {seen:["H2 (hydrogen gas)","H2O (water)","HCl (hydrochloric acid)","CH4 (methane)","NH3 (ammonia)"],
+       life:["Part of every water molecule.","Acids give H<sup>+</sup> ions in water.","Hydrogen fuel burns cleanly and makes only water.","Used to make ammonia for fertilizer."],
+       from:"The most common element in the universe. The Sun is mostly hydrogen. On Earth it is made from natural gas, or by splitting water with electricity."},
+  He: {seen:["He (a single atom, it does not react)"],
+       life:["Party balloons and weather balloons float because helium is lighter than air.","Liquid helium keeps hospital MRI scanners very cold."],
+       from:"Trapped underground with natural gas. It is also made inside the Sun."},
+  Li: {seen:["LiCl (lithium chloride)","LiOH (lithium hydroxide)","Li2O (lithium oxide)"],
+       life:["Rechargeable batteries in phones, laptops and electric cars."],
+       from:"Salt lakes and rocks. Afghanistan is believed to have large lithium deposits."},
+  Be: {seen:["BeO (beryllium oxide)"],
+       life:["A strong, light metal used in aircraft and satellites.","Emerald is a gem made of beryl, a mineral that contains beryllium."],
+       from:"The mineral beryl. The emeralds of the Panjshir Valley in Afghanistan are beryl crystals."},
+  B:  {seen:["B2O3 (boron oxide)","H3BO3 (boric acid)","Na2B4O7 (borax)"],
+       life:["Heat-proof glass for lab glassware and baking dishes.","Borax is used in some cleaning products."],
+       from:"Minerals such as borax, found in dry lake beds."},
+  C:  {seen:["CO2 (carbon dioxide)","CO (carbon monoxide)","CH4 (methane)","C3H8 (propane)","CaCO3 (limestone)","C6H12O6 (glucose)"],
+       life:["Found in every living thing: sugars, proteins and DNA.","Fuels: wood, coal, natural gas and petrol.","Diamond and pencil graphite are pure carbon."],
+       from:"Living things, coal, oil, natural gas and limestone rock. CO2 in the air."},
+  N:  {seen:["N2 (nitrogen gas)","NH3 (ammonia)","NO2 (nitrogen dioxide)","HNO3 (nitric acid)","KNO3 (potassium nitrate)","NH4NO3 (ammonium nitrate)"],
+       life:["About 78% of the air we breathe.","Fertilizers (ammonia and nitrates) help crops grow.","Part of proteins and DNA.","Liquid nitrogen freezes things very fast."],
+       from:"The air. Factories turn N2 from the air into ammonia."},
+  O:  {seen:["O2 (oxygen gas)","H2O (water)","CO2 (carbon dioxide)","MgO (magnesium oxide)","Fe2O3 (rust)","H2O2 (hydrogen peroxide)"],
+       life:["About 21% of the air. We need it to breathe.","Needed for burning (combustion).","Hospitals give oxygen to patients who need help breathing.","Iron rusts when it reacts with oxygen and water."],
+       from:"The air. Plants make it by photosynthesis. It is the most common element in Earth's rocks."},
+  F:  {seen:["F2 (fluorine gas)","HF (hydrogen fluoride)","NaF (sodium fluoride)","CaF2 (calcium fluoride)"],
+       life:["Fluoride in toothpaste and some drinking water protects teeth.","Non-stick pans (Teflon) contain fluorine."],
+       from:"The mineral fluorite (CaF2)."},
+  Ne: {seen:["Ne (a single atom, it does not react)"],
+       life:["Bright red-orange glowing signs (neon lights)."],
+       from:"Separated from the air."},
+  Na: {seen:["NaCl (table salt)","NaOH (sodium hydroxide)","NaHCO3 (baking soda)","Na2CO3 (washing soda)","NaClO (bleach)"],
+       life:["Table salt for food.","Baking soda makes bread and cakes rise.","NaOH is used to make soap.","Our nerves need sodium to work."],
+       from:"Sea water and rock salt. It is never found as a pure metal because it is too reactive. In Afghanistan, rock salt is mined in Takhar province."},
+  Mg: {seen:["MgO (magnesium oxide)","MgCl2 (magnesium chloride)","Mg(OH)2 (milk of magnesia)","Mg3N2 (magnesium nitride)"],
+       life:["Burns with a very bright white light (fireworks and flares).","A light metal for car and bike parts.","Mg(OH)2 is a medicine for an upset stomach.","The green chlorophyll in plants contains magnesium."],
+       from:"Sea water and minerals such as talc. Afghanistan mines a lot of talc, mostly in Nangarhar province."},
+  Al: {seen:["Al2O3 (aluminum oxide)","AlCl3 (aluminum chloride)","Al(OH)3 (aluminum hydroxide)"],
+       life:["Drink cans, kitchen foil, window frames and aircraft.","Light and does not rust."],
+       from:"Bauxite ore. It takes a lot of electricity to get the metal out. It is the most common metal in Earth's crust."},
+  Si: {seen:["SiO2 (sand, quartz)","SiCl4 (silicon tetrachloride)","silicate rocks"],
+       life:["Glass is made from sand.","Computer chips and solar panels.","Concrete and bricks."],
+       from:"Sand and rocks. It is the second most common element in Earth's crust. Lapis lazuli from Badakhshan is a silicate rock."},
+  P:  {seen:["P2O5 (diphosphorus pentoxide)","H3PO4 (phosphoric acid)","Ca3(PO4)2 (calcium phosphate)"],
+       life:["Fertilizer.","Match heads.","Bones and teeth contain calcium phosphate.","Part of DNA."],
+       from:"Phosphate rock."},
+  S:  {seen:["SO2 (sulfur dioxide)","H2SO4 (sulfuric acid)","H2S (hydrogen sulfide)","FeS (iron(II) sulfide)","Na2S (sodium sulfide)"],
+       life:["Sulfuric acid is used to make fertilizer and car batteries.","H2S smells like rotten eggs.","SO2 from burning fuel causes acid rain.","The blue colour of lapis lazuli comes from sulfur."],
+       from:"Near volcanoes and hot springs, and removed from natural gas and oil."},
+  Cl: {seen:["Cl2 (chlorine gas)","HCl (hydrochloric acid)","NaCl (sodium chloride)","CaCl2 (calcium chloride)","AgCl (silver chloride)","NaClO (bleach)"],
+       life:["Kills germs in drinking water and swimming pools.","Bleach for cleaning.","PVC plastic pipes.","Your stomach makes HCl to digest food."],
+       from:"Salt (NaCl). Electricity splits salt water to make chlorine gas."},
+  Ar: {seen:["Ar (a single atom, it does not react)"],
+       life:["About 1% of the air.","Fills some light bulbs.","Protects hot metal from air during welding."],
+       from:"Separated from the air."},
+  K:  {seen:["KCl (potassium chloride)","KOH (potassium hydroxide)","KI (potassium iodide)","KNO3 (potassium nitrate)","K2SO4 (potassium sulfate)","KMnO4 (potassium permanganate)"],
+       life:["Fertilizer (potash).","Bananas, potatoes and dried apricots are rich in potassium.","Our muscles and heart need potassium."],
+       from:"Potash minerals mined from the remains of old dried-up seas."},
+  Ca: {seen:["CaCO3 (limestone, chalk, marble)","CaO (quicklime)","Ca(OH)2 (limewater)","CaCl2 (calcium chloride)","Ca3(PO4)2 (calcium phosphate)"],
+       life:["Bones and teeth.","Milk, yogurt and cheese.","Cement, plaster and chalk.","The limewater test for CO2."],
+       from:"Limestone and marble. Afghanistan is known for its fine white marble from Chesht-e-Sharif in Herat province."},
+  Mn: {seen:["KMnO4 (potassium permanganate)","MnO2 (manganese dioxide)","MnO4<sup>−</sup> (permanganate ion)"],
+       life:["Added to steel to make it stronger.","MnO2 is inside ordinary batteries.","Purple KMnO4 is used to clean and disinfect water."],
+       from:"Minerals such as pyrolusite (MnO2)."},
+  Fe: {seen:["Fe2O3 (iron(III) oxide, rust)","FeS (iron(II) sulfide)","FeCl2 (iron(II) chloride)","FeCl3 (iron(III) chloride)","Fe(NO3)2 (iron(II) nitrate)"],
+       life:["Steel for buildings, bridges, cars and tools.","Haemoglobin in your blood uses iron to carry oxygen.","Rusts when it meets water and air."],
+       from:"Iron ore, heated with carbon in a furnace. Hajigak in Bamyan, Afghanistan, is one of the biggest untapped iron ore deposits in Asia."},
+  Ni: {seen:["NiCl2 (nickel(II) chloride)","NiCO3 (nickel(II) carbonate)","NiSO4 (nickel(II) sulfate)"],
+       life:["Stainless steel (with iron and chromium).","Coins and plating that stops rust.","Rechargeable batteries."],
+       from:"Ores mined in places like Sudbury, Ontario, one of the biggest nickel mining areas in the world."},
+  Cu: {seen:["CuO (copper(II) oxide)","CuSO4 (copper(II) sulfate, blue)","CuCl2 (copper(II) chloride)","Cu(NO3)2 (copper(II) nitrate)"],
+       life:["Electrical wires and water pipes.","Cooking pots.","Turns green in moist air (copper carbonate)."],
+       from:"Copper ore. Mes Aynak in Logar, Afghanistan, is one of the largest copper deposits in the world."},
+  Zn: {seen:["ZnO (zinc oxide)","ZnCl2 (zinc chloride)","ZnS (zinc sulfide)"],
+       life:["A zinc coating stops steel from rusting.","Brass is copper mixed with zinc.","Zinc oxide is used in sunscreen.","Your body needs a little zinc."],
+       from:"Zinc ore (zinc sulfide)."},
+  Br: {seen:["Br2 (bromine)","KBr (potassium bromide)","NaBr (sodium bromide)","AgBr (silver bromide)"],
+       life:["Chemicals that stop things from catching fire.","Old photo film used silver bromide."],
+       from:"Sea water and salt lakes."},
+  Ag: {seen:["AgNO3 (silver nitrate)","AgCl (silver chloride, white solid)","Ag2S (silver sulfide, tarnish)"],
+       life:["Jewellery and coins.","The best conductor of electricity.","Mirrors.","Turns black (tarnish) when it reacts with sulfur."],
+       from:"Ores, often found with copper, lead and zinc."},
+  I:  {seen:["I2 (iodine)","KI (potassium iodide)","PbI2 (lead(II) iodide, yellow)","HI (hydroiodic acid)"],
+       life:["Iodized salt keeps the thyroid gland healthy.","Iodine solution cleans cuts.","The iodine test turns starch blue-black."],
+       from:"Sea water, seaweed and salt deposits."},
+  Au: {seen:["Au (pure gold, very unreactive)"],
+       life:["Jewellery and wedding gifts.","Electronics: tiny gold contacts in phones.","Does not rust or tarnish."],
+       from:"Found as pure metal in rocks and rivers. The Bactrian Gold treasure from Tillya Tepe in northern Afghanistan has about 20,000 gold objects that are about 2,000 years old."},
+  Hg: {seen:["HgO (mercury(II) oxide)","HgCl2 (mercury(II) chloride)","Hg2Cl2 (mercury(I) chloride)"],
+       life:["Used in old thermometers. It is toxic, so these are being replaced.","Some lamps and old tooth fillings."],
+       from:"The red mineral cinnabar (mercury sulfide)."},
+  Pb: {seen:["PbI2 (lead(II) iodide, yellow)","Pb(NO3)2 (lead(II) nitrate)","PbO (lead(II) oxide)","PbCO3 (lead(II) carbonate)","PbCrO4 (lead(II) chromate)"],
+       life:["Car batteries.","Heavy aprons that block X-rays at the dentist.","It used to be in paint and petrol, but it was removed because it is toxic."],
+       from:"The ore galena (lead sulfide)."}
+};
+function fmt(t){ return t.replace(/([A-Za-z)])(\d+)/g, "$1<sub>$2</sub>"); }
+
+// Position on the table (periods 1–6). Returns null for the lanthanides (57–71), which are not shown.
 function pos(z){
   if (z === 1) return {p:1, g:1};
   if (z === 2) return {p:1, g:18};
@@ -222,18 +355,16 @@ function pos(z){
   if (z <= 18) return {p:3, g: z <= 12 ? z - 10 : z};
   if (z <= 36) return {p:4, g: z - 18};
   if (z <= 54) return {p:5, g: z - 36};
-  if (z <= 86){ if (z <= 56) return {p:6, g:z - 54}; if (z <= 71) return {p:6, f:z - 57}; return {p:6, g:z - 68}; }
-  if (z <= 88) return {p:7, g:z - 86};
-  if (z <= 103) return {p:7, f:z - 89};
-  return {p:7, g:z - 100};
+  if (z <= 56) return {p:6, g: z - 54};
+  if (z <= 71) return null;
+  return {p:6, g: z - 68};
 }
 const SETS = {
-  alkali:[3,11,19,37,55,87], alkaline:[4,12,20,38,56,88], noble:[2,10,18,36,54,86,118],
-  halogen:[9,17,35,53,85,117], metalloid:[5,14,32,33,51,52], nonmetal:[1,6,7,8,15,16,34],
-  other:[13,31,49,50,81,82,83,84,113,114,115,116]
+  alkali:[3,11,19,37,55], alkaline:[4,12,20,38,56], noble:[2,10,18,36,54,86],
+  halogen:[9,17,35,53,85], metalloid:[5,14,32,33,51,52], nonmetal:[1,6,7,8,15,16,34],
+  other:[13,31,49,50,81,82,83,84]
 };
 function cat(z){
-  if ((z >= 57 && z <= 71) || (z >= 89 && z <= 103)) return "fblock";
   for (const k in SETS) if (SETS[k].includes(z)) return k;
   return "transition";
 }
@@ -241,7 +372,7 @@ function cat(z){
 // ---------------------------------------------------------------- BUILD TABLE
 const grid = document.getElementById("grid");
 const cells = {};
-let lastFocus = null;
+let lastFocus = null, selected = null, helpShowing = false;
 
 function place(el, r, c, span){
   el.style.gridRow = r;
@@ -250,15 +381,6 @@ function place(el, r, c, span){
 }
 function div(cls, html){ const d = document.createElement("div"); d.className = cls; d.innerHTML = html; return d; }
 
-function tileHTML(z){
-  const s = SYM[z - 1], core = CORE[s];
-  let h = '<span class="z">' + z + '</span><span class="s">' + s + '</span>';
-  if (core){
-    h += '<span class="q">' + core.q + '</span><span class="n">' + NAMES[z - 1] + '</span><span class="m">' + core.m + '</span>';
-    if (core.di) h += '<span class="d">' + s + '<sub>2</sub></span><span class="dot"></span>';
-  }
-  return h;
-}
 function makeTile(z){
   const s = SYM[z - 1], c = cat(z), core = CORE[s];
   const b = document.createElement("button");
@@ -268,7 +390,12 @@ function makeTile(z){
   b.dataset.z = z; b.dataset.cat = c;
   if (core && core.di) b.dataset.pair = "1";
   b.setAttribute("aria-label", NAMES[z - 1] + ", " + s + ", atomic number " + z + (core ? ", key element" : ""));
-  b.innerHTML = tileHTML(z);
+  let h = '<span class="z">' + z + '</span><span class="s">' + s + '</span>';
+  if (core){
+    h += '<span class="q">' + core.q + '</span><span class="n">' + NAMES[z - 1] + '</span><span class="m">' + core.m + '</span>';
+    if (core.di) h += '<span class="d">' + s + '<sub>2</sub></span><span class="dot"></span>';
+  }
+  b.innerHTML = h;
   b.addEventListener("click", () => openEl(z, b));
   return b;
 }
@@ -280,41 +407,32 @@ for (let g = 1; g <= 18; g++){
 }
 place(div("gq vary", "charges vary"), 2, 4, 10);
 place(div("gname span", "Transition metals (groups 3–12)"), 3, 4, 10);
-for (let p = 1; p <= 7; p++) place(div("pnum", p), p + 3, 1);
-place(div("ph", "57–71"), 9, 4);
-place(div("ph", "89–103"), 10, 4);
-place(div("flabel", "Lanthanides"), 12, 2, 2);
-place(div("flabel", "Actinides"), 13, 2, 2);
+for (let p = 1; p <= 6; p++) place(div("pnum", p), p + 3, 1);
+const ph = div("ph", "57–71");
+ph.title = "Elements 57–71 (lanthanides) belong here. They are not shown.";
+place(ph, 9, 4);
 
-for (let z = 1; z <= 118; z++){
-  const p = pos(z), t = makeTile(z);
-  const r = p.f != null ? (p.p === 6 ? 12 : 13) : p.p + 3;
-  const c = p.f != null ? 4 + p.f : p.g + 1;
+for (let z = 1; z <= SYM.length; z++){
+  const p = pos(z);
+  if (!p) continue;
+  const t = makeTile(z), r = p.p + 3, c = p.g + 1;
   t.dataset.r = r; t.dataset.c = c;
   cells[r + "," + c] = t;
   place(t, r, c);
 }
-document.getElementById("count").textContent = Object.keys(CORE).length;
 
-// Sample tile in the "how to" box
-(function(){
-  const t = makeTile(11);
-  t.setAttribute("aria-label", "Example tile: Sodium");
-  document.getElementById("sample").appendChild(t);
-})();
-
-// ---------------------------------------------------------------- LEGEND / SPOTLIGHT
+// ---------------------------------------------------------------- COLOUR KEY / SPOTLIGHT
 const legend = document.getElementById("legend");
 let spot = null;
 function chip(key, label, swHTML, swClass, color){
   const b = document.createElement("button");
   b.type = "button"; b.className = "chip"; b.dataset.spot = key; b.setAttribute("aria-pressed", "false");
-  b.innerHTML = '<span class="sw ' + (swClass || "") + '"' + (color ? ' style="background:' + color + '"' : "") + '>' + (swHTML || "") + '</span>' + label;
+  b.innerHTML = '<span class="sw ' + (swClass || "") + '"' + (color ? ' style="--c:' + color + '"' : "") + '>' + (swHTML || "") + '</span>' + label;
   b.addEventListener("click", () => setSpot(spot === key ? null : key));
   legend.appendChild(b);
 }
-chip("core", "Key elements", "⭐", "star");
-chip("pair", "Pairs (diatomic)", "X<sub>2</sub>", "pair");
+chip("core", "Key elements", "", "key");
+chip("pair", "Pairs", "X<sub>2</sub>", "pair");
 for (const k in CATS) chip(k, CATS[k].label, "", "", CATS[k].color);
 
 function setSpot(key){
@@ -329,13 +447,16 @@ function setSpot(key){
   legend.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.spot === key)));
 }
 
-// ---------------------------------------------------------------- SIZING
+// ---------------------------------------------------------------- SIZING AND MODE
 const wrapEl = document.getElementById("tablewrap");
+const EMBEDDED = (function(){ try { return window.self !== window.top; } catch (e) { return true; } })();
+let inline = false;
+
 function fit(){
-  let t, gap = 3;
-  const w = wrapEl.clientWidth - 4;
-  t = Math.floor((w - 18 * gap) / 18.55);
-  if (t < 30){ gap = 1; t = Math.floor((w - 18 * gap) / 18.55); }
+  let gap = 3;
+  const w = wrapEl.clientWidth;
+  let t = Math.floor((w - 18 * gap - 2) / 18.45);
+  if (t < 30){ gap = 1; t = Math.floor((w - 18 * gap - 2) / 18.45); }
   t = Math.max(15, Math.min(t, 76));
   const root = document.documentElement.style;
   root.setProperty("--tile", t + "px");
@@ -343,65 +464,128 @@ function fit(){
   grid.classList.toggle("noname", t >= 50 && t < 66);
   grid.classList.toggle("compact", t >= 32 && t < 50);
   grid.classList.toggle("tiny", t < 32);
-  document.getElementById("tip").style.display = t < 50 ? "" : "none";
 }
-window.addEventListener("resize", fit);
+function setMode(){
+  const want = EMBEDDED || window.innerWidth < 900;
+  if (want === inline) return;
+  inline = want;
+  document.body.classList.toggle("inline", inline);
+  sheet.setAttribute("aria-modal", inline ? "false" : "true");
+  if (inline){
+    document.body.classList.remove("open");
+    if (!selected) showHelp(false);
+  } else {
+    document.body.classList.remove("cardoff");
+    setHelpState(false);
+  }
+}
+window.addEventListener("resize", () => { fit(); setMode(); });
 
-const hideBtn = document.getElementById("hide");
-hideBtn.addEventListener("click", () => {
-  const on = !grid.classList.contains("hideothers");
-  grid.classList.toggle("hideothers", on);
-  hideBtn.setAttribute("aria-pressed", String(on));
-  hideBtn.textContent = on ? "👀 Show grey elements" : "🙈 Hide grey elements";
-});
-
-// ---------------------------------------------------------------- DETAIL PANEL
+// ---------------------------------------------------------------- DETAILS CARD
 const sheet = document.getElementById("sheet");
 function row(label, html){ return '<div class="row"><b>' + label + '</b><div>' + html + '</div></div>'; }
+function select(t){
+  if (selected) selected.classList.remove("sel");
+  selected = t || null;
+  if (selected) selected.classList.add("sel");
+}
+function show(scroll){
+  if (inline){
+    if (scroll){
+      const r = sheet.getBoundingClientRect();
+      if (r.top > window.innerHeight - 80) sheet.scrollIntoView({behavior:"smooth", block:"start"});
+    }
+  } else {
+    document.body.classList.add("open");
+    const c = document.getElementById("close");
+    if (c) c.focus();
+  }
+}
 
 function openEl(z, src){
   lastFocus = src || null;
+  select(src && src.classList.contains("el") && src.closest("#grid") ? src : cells[Object.keys(cells).find(k => cells[k].dataset.z == z)]);
   const s = SYM[z - 1], name = NAMES[z - 1], c = cat(z), C = CATS[c], p = pos(z), core = CORE[s];
-  let group;
-  if (p.f != null) group = "No group number. This row sits below the main table.";
-  else {
-    const gn = groupName(p.g);
-    group = "Group " + p.g + (gn ? " · " + gn[0] : "");
-  }
+  const gn = groupName(p.g);
+  const group = "Group " + p.g + (gn ? " · " + gn[0] : "");
   let h = '<div class="sh-head' + (core ? "" : " grey") + '" style="--c:' + C.color + '">'
         + '<div class="sh-sym">' + s + '</div>'
         + '<div><div class="sh-name" id="sh-name">' + name + '</div>'
-        + '<div class="sh-tag">' + (core ? "⭐ Key element: learn this one first" : "Comes up less often") + '</div></div>'
-        + '<button class="close" id="close" aria-label="Close">×</button></div><div class="rows">';
+        + '<div class="sh-tag">' + (core ? "Key element · learn first" : "Comes up less often") + '</div></div>'
+        + '<button class="close" id="close" type="button" aria-label="Close">×</button></div><div class="rows">';
   h += row("Type", C.label + (C.pron ? " (" + C.pron + ")" : "") + (C.kind !== C.label ? '<span class="why">' + C.kind + '</span>' : ""));
   h += row("Group", group);
   h += row("Period", p.p + " (row " + p.p + ")");
-  h += row("Atomic number", z + ' <span class="why">' + z + " protons, and " + z + " electrons in a neutral atom</span>");
+  h += row("Atomic number", '<span class="num">' + z + '</span> <span class="why">' + z + " protons, and " + z + " electrons in a neutral atom</span>");
   if (core){
-    h += row("Mass", core.m + ' <span class="why">Neutrons = ' + core.m + " − " + z + " = <b>" + (core.m - z) + "</b></span>");
+    h += row("Mass", '<span class="num">' + core.m + '</span> <span class="why">Neutrons = ' + core.m + " − " + z + " = <b>" + (core.m - z) + "</b></span>");
     h += row("Ion charge", core.ion + '<span class="why">' + core.why + "</span>");
     h += row("Pairs?", core.di ? "Yes. Found as <b>" + s + "<sub>2</sub></b> (a pair of atoms)" : "No");
   }
   h += "</div>";
-  if (core && core.note) h += '<div class="callout">💡 ' + core.note + "</div>";
-  if (!core) h += '<div class="callout">This element comes up less often in Grade 10. Learn the bright key elements first.</div>';
+  const ex = EXTRA[s];
+  if (core && ex){
+    h += '<div class="more">'
+       + '<div class="mh">Seen in</div><ul class="seen">' + ex.seen.map(x => "<li>" + fmt(x) + "</li>").join("") + "</ul>"
+       + '<div class="mh">In life and uses</div><ul>' + ex.life.map(x => "<li>" + fmt(x) + "</li>").join("") + "</ul>"
+       + '<div class="mh">Where it comes from</div><p>' + fmt(ex.from) + "</p></div>";
+  }
+  if (core && core.note) h += '<div class="callout"><b class="lbl">Note</b>' + core.note + "</div>";
+  if (!core) h += '<div class="callout">This element comes up less often in Grade 10. Learn the key elements (coloured outline) first.</div>';
   sheet.innerHTML = h;
-  document.body.classList.add("open");
-  document.getElementById("close").addEventListener("click", closeSheet);
-  document.getElementById("close").focus();
+  document.getElementById("close").addEventListener("click", closeCard);
+  setHelpState(false);
+  document.body.classList.remove("cardoff");
+  show(true);
 }
-function closeSheet(){
+
+function setHelpState(on){
+  helpShowing = on;
+  document.getElementById("helpBtn").setAttribute("aria-pressed", String(on));
+}
+function showHelp(scroll){
+  select(null);
+  setHelpState(true);
+  document.body.classList.remove("cardoff");
+  let h = '<div class="sh-head help"><div><div class="sh-name" id="sh-name">How to use this table</div></div>'
+        + '<button class="close" id="close" type="button" aria-label="Close help">×</button></div>'
+        + '<div class="help-body"></div>';
+  sheet.innerHTML = h;
+  sheet.querySelector(".help-body").appendChild(document.getElementById("helpTpl").content.cloneNode(true));
+  const t = makeTile(11);
+  t.setAttribute("aria-label", "Example tile: Sodium");
+  sheet.querySelector("#sample").appendChild(t);
+  const c = document.getElementById("close");
+  if (c) c.addEventListener("click", closeCard);
+  if (scroll !== false) show(true);
+}
+
+function closeCard(){
+  setHelpState(false);
+  select(null);
+  if (inline){
+    document.body.classList.add("cardoff");
+    if (lastFocus && lastFocus.closest("#grid")){ lastFocus.focus({preventScroll:true}); lastFocus.scrollIntoView({block:"nearest"}); }
+    return;
+  }
   document.body.classList.remove("open");
   if (lastFocus) lastFocus.focus();
 }
-document.getElementById("shade").addEventListener("click", closeSheet);
+document.getElementById("shade").addEventListener("click", closeCard);
+document.getElementById("helpBtn").addEventListener("click", e => {
+  const visible = inline ? !document.body.classList.contains("cardoff") : document.body.classList.contains("open");
+  if (helpShowing && visible){ closeCard(); return; }
+  lastFocus = e.currentTarget;
+  showHelp(true);
+});
 
 // ---------------------------------------------------------------- KEYBOARD
 document.addEventListener("keydown", e => {
-  if (document.body.classList.contains("open")){
-    if (e.key === "Escape") closeSheet();
+  if (!inline && document.body.classList.contains("open")){
+    if (e.key === "Escape") closeCard();
     return;
   }
+  if (inline && e.key === "Escape"){ closeCard(); return; }
   const a = document.activeElement;
   if (!a || !a.classList || !a.classList.contains("el") || !a.dataset.r) return;
   const d = {ArrowLeft:[0,-1], ArrowRight:[0,1], ArrowUp:[-1,0], ArrowDown:[1,0]}[e.key];
@@ -410,7 +594,7 @@ document.addEventListener("keydown", e => {
   let r = +a.dataset.r, c = +a.dataset.c;
   for (let i = 0; i < 20; i++){
     r += d[0]; c += d[1];
-    if (r < 4 || r > 13 || c < 2 || c > 19) break;
+    if (r < 4 || r > 9 || c < 2 || c > 19) break;
     const n = cells[r + "," + c];
     if (n && getComputedStyle(n).visibility !== "hidden"){
       n.focus();
@@ -421,8 +605,8 @@ document.addEventListener("keydown", e => {
 });
 
 // ---------------------------------------------------------------- START
-if (window.innerWidth < 700) document.getElementById("intro").open = false;
 fit();
+setMode();
 </script>
 </body>
 </html>
